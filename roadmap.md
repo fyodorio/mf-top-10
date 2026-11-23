@@ -78,9 +78,11 @@ Questions raised during maintenance that change category boundaries or definitio
 
 ### Access control or variant confusion (`MFR01` / `MFR05`)
 
-Raised 2026-10-28. `MFR05` describes a correct rule that is skipped because two layers interpret a request differently, but several such cases are cited under `MFR01`: the Nuxt route-rule series from `CVE-2026-53721` to `GHSA-9v7c-q64q-vv33` (case, percent-encoding, and dot segments), Astro’s encoded-path middleware bypasses, and Next.js prefetch variants. `CWE-178` in `MFR01`’s mapping is a symptom of the same drift.
+Raised 2026-10-28. `MFR05` describes a correct rule that is skipped because two layers interpret a request differently, but several such cases are cited under `MFR01`: the Nuxt route-rule series from `CVE-2026-53721` to `CVE-2026-119200` (case, percent-encoding, and dot segments), Astro’s encoded-path middleware bypasses, and Next.js prefetch variants. `CWE-178` in `MFR01`’s mapping is a symptom of the same drift.
 
 Interim rule: place new evidence under `MFR01` when the authorization rule is missing or wrong, and under `MFR05` when a correct rule is skipped by a parsing, normalization, or transport mismatch. Cite it under the other category only for a point that category makes and the primary one does not. Existing evidence is re-homed, and `CWE-178` reconsidered, at the release.
+
+Updated 2026-11-23. The interim rule now splits one root cause across two sections: two November incomplete fixes in the Nuxt series, `CVE-2026-128077` and `CVE-2026-128071`, are cited under routing in the [references](references.md#routing-rendering-and-caching), while the five earlier records stay under access control. Seven records over five months make it the largest single series in the evidence base, and the strongest case for deciding this question at the release rather than deferring it.
 
 ### Server-function wire formats as a cross-cutting weakness
 
