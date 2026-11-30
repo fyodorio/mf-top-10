@@ -1,0 +1,86 @@
+# Verification checklist source for one boundary area.
+# Edit this file, then run `python3 scripts/build-docs.py` to regenerate checklist.md.
+# Field reference: data/README.md
+
+area = "MFB-VARIANT"
+
+[[item]]
+id = "MFB-VARIANT-01"
+title = "Middleware is not the only authorization layer"
+verify = """
+Authorization enforced in middleware, proxies, or route rules is repeated at the data access point. Tests send the \
+same request through every alternate variant the framework produces for a route: data routes, prefetch and segment \
+requests, RSC/Flight payloads, island renders, locale-prefixed and locale-less paths, and direct handler calls.
+"""
+why = """
+Frameworks serve one route through several internal transports, and middleware matching has repeatedly failed to \
+cover all of them.
+"""
+applies_to = ["middleware and proxies", "route rules", "data routes", "prefetch and RSC requests", "server islands"]
+detectability = ["static", "runtime"]
+asvs = ["8.3.1"]
+wstg = ["WSTG-ATHZ-02"]
+cwe = [863]
+owasp = ["API5:2023"]
+evidence = ["CVE-2025-29927", "CVE-2026-44575", "CVE-2026-44573", "GHSA-2fxj-c3j7-rr69"]
+
+[[item]]
+id = "MFB-VARIANT-02"
+title = "Path rules match the canonical path the router serves"
+verify = """
+Path-based rules (middleware matchers, route rules, rewrites, proxy scopes, base-path stripping) are evaluated \
+against the same canonical form the router resolves. Tests vary case, trailing slashes, percent-encoding and double \
+encoding, dot segments, backslashes, leading `//`, base-path prefixes without a separator, and locale prefixes, and \
+confirm each variant either reaches the rule or is rejected.
+"""
+why = """
+Matchers and routers in the same framework have normalized paths differently, so a correct rule silently never \
+matched the request it was written for — the largest single series in the evidence base.
+"""
+applies_to = ["middleware and proxies", "route rules", "i18n routing", "base paths"]
+detectability = ["runtime", "config"]
+asvs = ["1.5.3", "8.3.1"]
+wstg = ["WSTG-ATHZ-02", "WSTG-CONF-11"]
+cwe = [178, 436, 863]
+owasp = []
+evidence = ["CVE-2026-53721", "CVE-2026-71315", "CVE-2026-114131", "CVE-2025-64765", "CVE-2025-66202", "CVE-2026-59731", "CVE-2026-84376", "GHSA-rhhp-7488-3qwf"]
+
+[[item]]
+id = "MFB-VARIANT-03"
+title = "Request headers cannot change what is routed or rendered"
+verify = """
+Headers that a framework or deployment adapter uses internally to select a path, route, or rendering mode are \
+stripped or overwritten at the edge, and cannot be supplied by a client. Test with the internal header names \
+documented in the framework's and adapter's advisories.
+"""
+why = """
+Framework internals and adapters have read headers the application never declared, letting a client choose the \
+path being served and skip the middleware that guards it.
+"""
+applies_to = ["deployment adapters", "middleware and proxies", "ISR and serverless functions"]
+detectability = ["config", "runtime"]
+asvs = ["4.1.3"]
+wstg = ["WSTG-ATHZ-02"]
+cwe = [807]
+owasp = []
+evidence = ["CVE-2025-29927", "CVE-2026-33768", "CVE-2025-43865"]
+
+[[item]]
+id = "MFB-VARIANT-04"
+title = "Routing and authorization are verified on the production build and target"
+verify = """
+The tests for MFB-VARIANT-01 to 03 run against the production build, on each deployment target and operating \
+system in use, behind the production proxy. Differences between development and production builds, bundlers, \
+locale configurations, and filesystems are treated as findings.
+"""
+why = """
+Bundler choice, locale count, build mode, and the host filesystem have each decided whether a rule applied, so a \
+rule verified in development says little about the deployed combination.
+"""
+applies_to = ["bundlers", "deployment adapters", "i18n routing", "self-hosted servers"]
+detectability = ["runtime"]
+asvs = ["1.5.3", "8.3.1"]
+wstg = ["WSTG-CONF-11"]
+cwe = [436]
+owasp = []
+evidence = ["CVE-2026-64642", "GHSA-9824-6p99-rwwm", "CVE-2026-75604", "CVE-2026-126364"]

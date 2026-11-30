@@ -1,0 +1,102 @@
+# Boundary area definitions and their crosswalk to other OWASP guidance.
+# The crosswalk page and each boundary page's "Related guidance" section are generated
+# from this file by `python3 scripts/build-docs.py`. Field reference: data/README.md
+#
+# Identifiers checked against their sources on 2026-11-23:
+#   Top 10:2025        github.com/OWASP/Top10, 2025/docs/en
+#   API Security 2023  owasp.org/API-Security/editions/2023
+#   Client-Side        candidate list, github.com/OWASP/www-project-top-10-client-side-security-risks
+#   CI/CD Top 10       github.com/OWASP/www-project-top-10-ci-cd-security-risks
+#   ASVS               5.0.0 release (tag v5.0.0_release)
+#   WSTG               master branch, which the "latest" web edition is built from
+
+[[area]]
+id = "MFB-ENTRY"
+title = "The Request Surface the Framework Creates"
+page = "boundaries/request-surface.md"
+principle = "If the framework can call it, so can an attacker."
+top10 = ["A01", "A08", "A10"]
+api = ["API1", "API3", "API4", "API5", "API9"]
+clientside = []
+cicd = []
+asvs = ["1.5.2", "3.5.1", "3.5.3", "8.2.1", "8.2.2", "8.3.1", "15.2.2", "15.3.3", "16.5.4"]
+wstg = ["WSTG-ATHZ-02", "WSTG-ATHZ-04", "WSTG-SESS-05"]
+cwe = [862, 863, 749, 352, 502, 400, 770, 248, 915]
+
+[[area]]
+id = "MFB-VARIANT"
+title = "Layers That Disagree About a Request"
+page = "boundaries/layer-disagreement.md"
+principle = "A rule only holds if every layer reads the request the way the rule does."
+top10 = ["A01", "A02"]
+api = ["API8"]
+clientside = []
+cicd = []
+asvs = ["1.5.3", "4.1.3", "4.2.1", "8.3.1"]
+wstg = ["WSTG-ATHZ-02", "WSTG-CONF-11"]
+cwe = [436, 444, 178, 22, 863]
+
+[[area]]
+id = "MFB-EXPOSE"
+title = "Data the Server Sends to the Client"
+page = "boundaries/server-to-client-data.md"
+principle = "Everything the server renders is published."
+top10 = ["A01", "A02"]
+api = ["API3"]
+clientside = [7, 10]
+cicd = []
+asvs = ["3.3.4", "13.3.1", "13.4.2", "14.2.6", "15.3.1", "16.5.1"]
+wstg = ["WSTG-ERRH-01"]
+cwe = [200, 201, 209, 497, 522]
+
+[[area]]
+id = "MFB-SINK"
+title = "What the Framework Writes and Runs in the Browser"
+page = "boundaries/framework-output-sinks.md"
+principle = "A framework API that writes markup is an output sink, and its escaping is part of your attack surface."
+top10 = ["A05"]
+api = []
+clientside = [2, 9]
+cicd = []
+asvs = ["1.2.1", "1.2.2", "1.2.3", "1.3.1", "1.3.5", "1.3.7", "3.2.2", "3.2.3", "3.4.3", "3.7.2"]
+wstg = ["WSTG-INJT-01", "WSTG-INJT-02", "WSTG-CLNT-01", "WSTG-CLNT-04", "WSTG-CLNT-15"]
+cwe = [79, 94, 116, 601, 1336]
+
+[[area]]
+id = "MFB-SHARED"
+title = "State Shared Across Requests"
+page = "boundaries/shared-request-state.md"
+principle = "Anything that outlives a request can carry one user's data to another."
+top10 = ["A02", "A06"]
+api = ["API8"]
+clientside = []
+cicd = []
+asvs = ["14.2.2", "14.2.5", "14.3.2", "15.3.6", "15.4.1", "15.4.2"]
+wstg = ["WSTG-CONF-14"]
+cwe = [524, 525, 362, 488, 1321]
+
+[[area]]
+id = "MFB-DEST"
+title = "Destinations the Server Builds from a Request"
+page = "boundaries/server-built-destinations.md"
+principle = "Where the server connects, and where it sends the browser, is never taken from the request."
+top10 = ["A01"]
+api = ["API7"]
+clientside = []
+cicd = []
+asvs = ["1.3.6", "3.7.2", "4.1.3", "13.2.4", "13.2.5", "15.3.2"]
+wstg = ["WSTG-INJT-16", "WSTG-INJT-18", "WSTG-CLNT-04"]
+cwe = [918, 601, 441]
+
+[[area]]
+id = "MFB-TOOLCHAIN"
+title = "Development, Build, and the Framework's Own Lifecycle"
+page = "boundaries/toolchain-and-lifecycle.md"
+principle = "The machinery that builds and serves the application during development is part of its attack surface, and so is the framework's release history."
+top10 = ["A02", "A03", "A08"]
+api = []
+clientside = [4]
+cicd = ["CICD-SEC-03", "CICD-SEC-04", "CICD-SEC-09"]
+asvs = ["13.3.1", "13.4.2", "15.1.1", "15.1.2", "15.2.1", "15.2.3", "15.2.4"]
+wstg = ["WSTG-CONF-02"]
+cwe = [489, 506, 494, 829, 1104, 552, 306]
