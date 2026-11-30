@@ -17,7 +17,7 @@ Metaframeworks compile components and file conventions into public HTTP endpoint
 admin component is still callable by anyone who can construct the request.
 """
 applies_to = ["server functions and actions", "route handlers", "loaders", "server islands"]
-detectability = ["static", "manual"]
+checked_by = ["static", "manual"]
 asvs = ["8.2.1", "8.3.1"]
 wstg = ["WSTG-ATHZ-02"]
 cwe = [862]
@@ -36,7 +36,7 @@ Server functions receive arguments that look like local function parameters. Own
 would write for a REST endpoint are easy to omit when the call site is a component.
 """
 applies_to = ["server functions and actions", "loaders", "multi-tenant applications"]
-detectability = ["manual", "runtime"]
+checked_by = ["manual", "runtime"]
 asvs = ["8.2.2", "8.2.3", "8.4.1"]
 wstg = ["WSTG-ATHZ-04"]
 cwe = [639]
@@ -55,7 +55,7 @@ Progressive-enhancement forms and server actions deliver whole `FormData` object
 `Object.fromEntries(formData)` into an ORM call a short and tempting path.
 """
 applies_to = ["server functions and actions", "form actions"]
-detectability = ["static"]
+checked_by = ["static"]
 asvs = ["15.3.3"]
 wstg = []
 cwe = [915]
@@ -76,7 +76,7 @@ The server-function wire format decides what gets invoked. When the framework de
 the reachable surface is defined by the deserializer rather than by the application.
 """
 applies_to = ["server functions and actions", "RPC transports"]
-detectability = ["static", "runtime"]
+checked_by = ["static", "runtime"]
 asvs = ["1.5.2", "8.2.1", "15.2.1"]
 wstg = []
 cwe = [749, 502]
@@ -96,7 +96,7 @@ Server-function dispatch is an ordinary HTTP endpoint. Several frameworks shippe
 with a check that only some content types triggered.
 """
 applies_to = ["server functions and actions", "form actions"]
-detectability = ["config", "runtime"]
+checked_by = ["config", "runtime"]
 asvs = ["3.5.1", "3.5.3"]
 wstg = ["WSTG-SESS-05"]
 cwe = [352]
@@ -116,7 +116,7 @@ Frameworks have added transports without the limits their older ones had, and en
 layer that some adapters bypass.
 """
 applies_to = ["server functions and actions", "server islands", "deployment adapters"]
-detectability = ["config", "runtime"]
+checked_by = ["config", "runtime"]
 asvs = ["15.2.2"]
 wstg = []
 cwe = [770, 1284]
@@ -136,7 +136,7 @@ Deserialization and streamed rendering create promises the framework may leave u
 policy one request then takes down every request in flight on that process.
 """
 applies_to = ["server functions and actions", "streamed rendering", "self-hosted Node servers"]
-detectability = ["runtime", "config"]
+checked_by = ["runtime", "config"]
 asvs = ["16.5.3", "16.5.4"]
 wstg = []
 cwe = [248]
@@ -156,7 +156,7 @@ Adapters, plugins, and modules generate handlers the application never wrote, an
 the application never routed. An inventory of declared entry points is not an inventory of reachable ones.
 """
 applies_to = ["all server entry points", "deployment adapters", "framework modules and plugins"]
-detectability = ["static", "runtime"]
+checked_by = ["static", "runtime"]
 asvs = ["15.2.3"]
 wstg = []
 cwe = [1059]
@@ -175,7 +175,7 @@ why = """
 Composition order in a composable pipeline has switched off a control with no error.
 """
 applies_to = ["composable pipelines", "bundlers", "deployment adapters"]
-detectability = ["config", "runtime"]
+checked_by = ["config", "runtime"]
 asvs = ["8.3.1"]
 wstg = []
 cwe = [284]
@@ -195,7 +195,7 @@ Server entry points multiply with file conventions; without per-operation negati
 anyone noticing it is unguarded.
 """
 applies_to = ["all server entry points"]
-detectability = ["runtime"]
+checked_by = ["runtime"]
 asvs = ["8.2.1", "8.2.2", "8.4.1"]
 wstg = ["WSTG-ATHZ-02", "WSTG-ATHZ-03", "WSTG-ATHZ-04"]
 cwe = [285]

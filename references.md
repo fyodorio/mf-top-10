@@ -1,6 +1,6 @@
 # Research References
 
-This catalog records the sources reviewed for the initial draft. Primary sources establish the taxonomy and advisory evidence. Secondary sources were used as practitioner guidance and are not treated as authority for vulnerability classification.
+This catalog records the sources reviewed for the initial draft. Primary sources establish the risk areas and their advisory evidence. Secondary sources were used as practitioner guidance and are not treated as authority for vulnerability classification.
 
 ## Citing advisories
 
@@ -39,9 +39,9 @@ Astro is the exception to the roundup pattern: it publishes advisories continuou
 
 ## Scope note on frameworks cited
 
-The frameworks cited below are those on the [metaframework comparison](https://metaframe.works/comparison/) that both maintain an active development cadence and have published framework-level advisories. That currently means Next.js, Nuxt, Astro, SvelteKit, React Router, Qwik City (Qwik Router from Qwik 2), Quasar, TanStack Start, SolidStart, Waku, RedwoodSDK, Analog, and UmiJS.
+The frameworks cited below are full-stack metaframeworks, as defined in the [index](index.md), that are actively developed and have published framework-level advisories. That currently means Next.js, Nuxt, Astro, SvelteKit, React Router, Qwik City (Qwik Router from Qwik 2), Quasar, TanStack Start, SolidStart, Waku, RedwoodSDK, Analog, and UmiJS.
 
-Three exclusions are deliberate. Documentation-oriented generators on the same list — Docusaurus, VitePress, Observable Framework — have no request-handling server surface and no advisory history, so they contribute nothing to these areas. Vike is actively developed and in scope conceptually, but has no published framework-level advisories to cite. SolidStart was in the same position until 2026-10-07, when it published its first three, all against its server-function endpoint; before then its nearest evidence was [CVE-2025-27109](https://github.com/advisories/GHSA-3qxh-p7jc-5xh6) in Solid itself.
+Two kinds of framework are not cited. Documentation-oriented static site generators, such as Docusaurus, VitePress, and Observable Framework, have no request-handling server surface, so they fall outside the definition. Actively developed metaframeworks that have not published framework-level advisories are in scope, but contribute no evidence until they do. SolidStart was in that position until 2026-10-07, when it published its first three, all against its server-function endpoint; before then its nearest evidence was [CVE-2025-27109](https://github.com/advisories/GHSA-3qxh-p7jc-5xh6) in Solid itself.
 
 Hono is cited only where a metaframework composes it. By definition, it is a server framework rather than a metaframework, but Astro now ships a composable `astro/hono` pipeline, and that integration has already produced its own advisory ([GHSA-8mv7-9c27-98vc](https://github.com/advisories/GHSA-8mv7-9c27-98vc): `security.checkOrigin` is bypassed when `middleware()` is absent or misordered). Where a substrate’s defect becomes a metaframework application’s defect, it belongs here; Hono’s advisories that only concern its own direct use do not. The same rule admits [Nitro](https://github.com/nitrojs/nitro/security/advisories): Nuxt’s `routeRules` are Nitro route rules, so a defect in how `nitropack` 2 applies a `cache`, `redirect`, or `proxy` rule is a defect in every Nuxt application that configures one. Nitro 3 advisories are not cited until a Nuxt release ships on it. Analysis for [HonoX](https://github.com/honojs/honox) and similar derivatives is to be done yet.
 

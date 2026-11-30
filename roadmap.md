@@ -43,7 +43,7 @@ Define normalization rules for duplicate findings, affected versions, multi-CWE 
 
 ## Months 7–9: Validate with practitioners
 
-Run a structured public review of the risk areas, checklist, and evidence model. Seek examples from [multiple framework families](https://metaframe.works/comparison/) and deployment patterns, including self-hosted Node servers, serverless/edge adapters, static generation, hybrid rendering, shared CDNs, and multi-tenant applications.
+Run a structured public review of the risk areas, checklist, and evidence model. Seek examples from multiple framework families and deployment patterns, including self-hosted Node servers, serverless/edge adapters, static generation, hybrid rendering, shared CDNs, and multi-tenant applications.
 
 Prioritize gaps that are difficult to capture through automated testing:
 

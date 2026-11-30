@@ -65,7 +65,7 @@ title = "Every server entry point authorizes on its own"
 verify = """What a reviewer confirms, stated so it can pass or fail."""
 why = """What makes this boundary easy to miss in a metaframework application."""
 applies_to = ["server functions and actions", "route handlers"]
-detectability = ["static", "manual"]     # static | config | runtime | manual
+checked_by = ["static", "manual"]        # static | config | runtime | manual
 asvs = ["8.2.1", "8.3.1"]                # ASVS 5.0.0 requirement ids
 wstg = ["WSTG-ATHZ-02"]
 cwe = [862]
@@ -79,5 +79,5 @@ Every field is required; use an empty list where nothing applies.
 - **Narrow, don't restate.** If an ASVS requirement already says it in general terms, the item exists only to say *where* in a metaframework application it must hold. An item with no framework-specific `why` belongs in ASVS, not here.
 - **Map to what you checked.** Cite an ASVS requirement only after reading it in the [5.0.0 release](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en); cite a WSTG test only after confirming its identifier in the [WSTG repository](https://github.com/OWASP/wstg).
 - **Evidence comes from the documents.** Cite an advisory in a risk area page or the [references](../references.md) first, following [citing advisories](../references.md#citing-advisories), and add it to the ledger; the script resolves each evidence ID to the URL already cited, so the [maintenance check](../maintenance.md) covers it.
-- **Tag detectability honestly.** `static` means a rule over source code could plausibly find the problem, not that one exists.
+- **Tag `checked_by` honestly.** `static` means a rule over source code could plausibly find the problem, not that one exists.
 - **IDs are permanent.** Retire an item with a note in the release notes; do not renumber or reuse its ID.

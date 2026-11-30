@@ -17,7 +17,7 @@ Frameworks serve one route through several internal transports, and middleware m
 cover all of them.
 """
 applies_to = ["middleware and proxies", "route rules", "data routes", "prefetch and RSC requests", "server islands"]
-detectability = ["static", "runtime"]
+checked_by = ["static", "runtime"]
 asvs = ["8.3.1"]
 wstg = ["WSTG-ATHZ-02"]
 cwe = [863]
@@ -38,7 +38,7 @@ Matchers and routers in the same framework have normalized paths differently, so
 matched the request it was written for — the largest single series in the evidence base.
 """
 applies_to = ["middleware and proxies", "route rules", "i18n routing", "base paths"]
-detectability = ["runtime", "config"]
+checked_by = ["runtime", "config"]
 asvs = ["1.5.3", "8.3.1"]
 wstg = ["WSTG-ATHZ-02", "WSTG-CONF-11"]
 cwe = [178, 436, 863]
@@ -58,7 +58,7 @@ Framework internals and adapters have read headers the application never declare
 path being served and skip the middleware that guards it.
 """
 applies_to = ["deployment adapters", "middleware and proxies", "ISR and serverless functions"]
-detectability = ["config", "runtime"]
+checked_by = ["config", "runtime"]
 asvs = ["4.1.3"]
 wstg = ["WSTG-ATHZ-02"]
 cwe = [807]
@@ -78,7 +78,7 @@ Bundler choice, locale count, build mode, and the host filesystem have each deci
 rule verified in development says little about the deployed combination.
 """
 applies_to = ["bundlers", "deployment adapters", "i18n routing", "self-hosted servers"]
-detectability = ["runtime"]
+checked_by = ["runtime"]
 asvs = ["1.5.3", "8.3.1"]
 wstg = ["WSTG-CONF-11"]
 cwe = [436]

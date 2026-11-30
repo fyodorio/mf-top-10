@@ -45,7 +45,7 @@ New areas need evidence that the existing ones cannot represent the problem clea
 ## Contribution workflow
 
 1. Read the [index](index.md), relevant risk area pages, the [checklist](checklist.md), [roadmap](roadmap.md), and [references](references.md).
-2. Open an issue or discussion for significant taxonomy, methodology, or roadmap changes before drafting a large pull request.
+2. Open an issue or discussion for significant changes to risk areas, methodology, or the roadmap before drafting a large pull request.
 3. Keep a pull request focused. Cite sources inline and update the references catalog when adding material evidence.
 4. Explain what changed, why it matters, and any assumptions, limitations, or unresolved questions.
 5. Verify local Markdown links and headings before requesting review, run `python3 scripts/check-advisories.py --links` when the change adds or edits a citation, and run `python3 scripts/build-docs.py` whenever the change touches `data/`, a risk area page, or any advisory citation — it fails if a cited advisory is missing from the evidence ledger. Read the [maintenance guide](maintenance.md) first: some reported statuses need judgement rather than an edit.
@@ -62,7 +62,7 @@ The sign-off certifies that the contribution may be distributed under this repos
 
 ## License
 
-Documentation in this repository is licensed under [Creative Commons Attribution-ShareAlike 4.0 International](LICENSE). By contributing, you agree that your contribution is available under the same license.
+Documentation in this repository is licensed under [Creative Commons Attribution-ShareAlike 4.0 International](LICENSE), and the tooling in `scripts/` under the [MIT License](scripts/LICENSE). By contributing, you agree that your contribution is available under the license that applies to the files you change.
 
 ## Respectful collaboration
 

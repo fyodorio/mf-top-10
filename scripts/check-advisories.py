@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Maintenance checks for the advisory citations in this repository.
 
 Three independent checks, all read-only:

@@ -1,9 +1,10 @@
 Creative Commons Attribution-ShareAlike 4.0 International
 
-Copyright 2026-present, The Top 10 Metaframework Security Risks contributors
+Copyright 2026-present, The Metaframework Application Security Guide contributors
 
 This work is licensed under the Creative Commons Attribution-ShareAlike 4.0
-International License.
+International License, except for the source code in the `scripts/` directory,
+which is licensed under the MIT License (see `scripts/LICENSE`).
 
 You are free to:
 

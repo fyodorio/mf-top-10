@@ -19,9 +19,9 @@ top10 = ["A01", "A08", "A10"]
 api = ["API1", "API3", "API4", "API5", "API9"]
 clientside = []
 cicd = []
-asvs = ["1.5.2", "3.5.1", "3.5.3", "8.2.1", "8.2.2", "8.3.1", "15.2.2", "15.3.3", "16.5.4"]
-wstg = ["WSTG-ATHZ-02", "WSTG-ATHZ-04", "WSTG-SESS-05"]
-cwe = [862, 863, 749, 352, 502, 400, 770, 248, 915]
+asvs = ["1.5.2", "3.5.1", "3.5.3", "8.2.1", "8.2.2", "8.2.3", "8.3.1", "8.4.1", "15.2.1", "15.2.2", "15.2.3", "15.3.3", "16.5.3", "16.5.4"]
+wstg = ["WSTG-ATHZ-02", "WSTG-ATHZ-04", "WSTG-SESS-05", "WSTG-ATHZ-03"]
+cwe = [862, 863, 749, 352, 502, 400, 770, 248, 915, 639, 789, 1284, 1059, 284, 285]
 
 [[area]]
 id = "MFS-VARIANT"
@@ -29,12 +29,12 @@ title = "Layers That Disagree About a Request"
 page = "risk-areas/layer-disagreement.md"
 principle = "A rule only holds if every layer reads the request the way the rule does."
 top10 = ["A01", "A02"]
-api = ["API8"]
+api = ["API5", "API8"]
 clientside = []
 cicd = []
 asvs = ["1.5.3", "4.1.3", "4.2.1", "8.3.1"]
 wstg = ["WSTG-ATHZ-02", "WSTG-CONF-11"]
-cwe = [436, 444, 178, 22, 863]
+cwe = [436, 444, 178, 22, 863, 349, 807]
 
 [[area]]
 id = "MFS-EXPOSE"
@@ -47,7 +47,7 @@ clientside = [7, 10]
 cicd = []
 asvs = ["3.3.4", "13.3.1", "13.4.2", "14.2.6", "15.3.1", "16.5.1"]
 wstg = ["WSTG-ERRH-01"]
-cwe = [200, 201, 209, 497, 522]
+cwe = [200, 201, 209, 497, 522, 213]
 
 [[area]]
 id = "MFS-SINK"
@@ -86,7 +86,7 @@ clientside = []
 cicd = []
 asvs = ["1.3.6", "3.7.2", "4.1.3", "13.2.4", "13.2.5", "15.3.2"]
 wstg = ["WSTG-INJT-16", "WSTG-INJT-18", "WSTG-CLNT-04"]
-cwe = [918, 601, 441]
+cwe = [918, 601, 441, 20]
 
 [[area]]
 id = "MFS-TOOLCHAIN"
@@ -99,4 +99,4 @@ clientside = [4]
 cicd = ["CICD-SEC-03", "CICD-SEC-04", "CICD-SEC-09"]
 asvs = ["13.3.1", "13.4.2", "15.1.1", "15.1.2", "15.2.1", "15.2.3", "15.2.4"]
 wstg = ["WSTG-CONF-02"]
-cwe = [489, 506, 494, 829, 1104, 552, 306]
+cwe = [489, 506, 494, 829, 1104, 552, 306, 215, 290]

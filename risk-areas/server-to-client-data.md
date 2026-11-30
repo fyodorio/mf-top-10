@@ -2,11 +2,6 @@
 
 > Everything the server renders is published.
 
-## Review profile
-
-- **Detectability:** Average
-- **Technical impact:** Severe
-
 ## Where it hides
 
 In a metaframework, server code and client code share a project, a language, often a file, and a type system, and the framework moves values between them for you: page props, loader data, hydration payloads, RSC/Flight payloads, server-island props, serialized error objects, inlined environment variables, and the client bundle itself. Each of those transfers publishes its contents to every visitor who can request the page, whatever the UI chooses to display.
@@ -38,15 +33,6 @@ Values that leak because a shared cache, renderer, or batching primitive mixed t
 
 Review items for this area are not yet written; see the [roadmap](../roadmap.md).
 
-## Relevant CWEs
-
-- [CWE-200: Exposure of Sensitive Information to an Unauthorized Actor](https://cwe.mitre.org/data/definitions/200.html)
-- [CWE-201: Exposure of Sensitive Information Through Sent Data](https://cwe.mitre.org/data/definitions/201.html)
-- [CWE-209: Generation of Error Message Containing Sensitive Information](https://cwe.mitre.org/data/definitions/209.html)
-- [CWE-213: Exposure of Sensitive Information Due to Incompatible Policies](https://cwe.mitre.org/data/definitions/213.html)
-- [CWE-497: Exposure of Sensitive System Information to an Unauthorized Control Sphere](https://cwe.mitre.org/data/definitions/497.html)
-- [CWE-522: Insufficiently Protected Credentials](https://cwe.mitre.org/data/definitions/522.html)
-
 ## Representative evidence
 
 - [CVE-2025-55183](https://github.com/advisories/GHSA-w37m-7fhw-fmv9): affected React Server Components/Next.js server functions could disclose compiled server-function source and business logic.
@@ -68,8 +54,14 @@ Generated from [`data/areas.toml`](../data/areas.toml); the [OWASP mapping](../m
 - **OWASP Client-Side Security Risks (candidate list):** [C7 Sensitive Data Stored Client-Side](https://owasp.org/www-project-top-10-client-side-security-risks/), [C10 Including Proprietary Information on the Client-Side](https://owasp.org/www-project-top-10-client-side-security-risks/)
 - **ASVS 5.0.0:** [3.3.4](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [13.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md), [13.4.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md), [14.2.6](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x23-V14-Data-Protection.md), [15.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [16.5.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
 - **OWASP WSTG:** [WSTG-ERRH-01 Testing for Improper Error Handling](https://github.com/OWASP/wstg/blob/master/document/12-Error_Handling/01-Improper_Error_Handling.md)
-- **CWE:** [CWE-200](https://cwe.mitre.org/data/definitions/200.html), [CWE-201](https://cwe.mitre.org/data/definitions/201.html), [CWE-209](https://cwe.mitre.org/data/definitions/209.html), [CWE-497](https://cwe.mitre.org/data/definitions/497.html), [CWE-522](https://cwe.mitre.org/data/definitions/522.html)
-- **Evidence base:** 5 advisories assigned to this area in the [ledger](../data/evidence.toml), from 4 metaframework families (Astro, Next.js, Nuxt, SvelteKit) and 1 composed or upstream components (React); 4 more illustrate it as a secondary area.
+- **CWE:**
+  - [CWE-200: Exposure of Sensitive Information to an Unauthorized Actor](https://cwe.mitre.org/data/definitions/200.html)
+  - [CWE-201: Insertion of Sensitive Information Into Sent Data](https://cwe.mitre.org/data/definitions/201.html)
+  - [CWE-209: Generation of Error Message Containing Sensitive Information](https://cwe.mitre.org/data/definitions/209.html)
+  - [CWE-213: Exposure of Sensitive Information Due to Incompatible Policies](https://cwe.mitre.org/data/definitions/213.html)
+  - [CWE-497: Exposure of Sensitive System Information to an Unauthorized Control Sphere](https://cwe.mitre.org/data/definitions/497.html)
+  - [CWE-522: Insufficiently Protected Credentials](https://cwe.mitre.org/data/definitions/522.html)
+- **Evidence base:** 5 advisories assigned to this area in the [ledger](../data/evidence.toml), from 4 metaframework families (Astro, Next.js, Nuxt, SvelteKit) and 1 composed or upstream component (React); 4 more illustrate it as a secondary area.
 <!-- related:end -->
 
 ## Sources

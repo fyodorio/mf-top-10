@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Validate the guide's structured data and regenerate the documents built from it.
 
 Sources (see data/README.md):
@@ -56,13 +57,13 @@ SUBSTRATES = {
     "libheif": "libheif", "color": "color (npm)",
 }
 
-DETECTABILITY = {
+CHECKED_BY = {
     "static": "source code analysis can find it",
     "config": "inspecting framework, adapter, or hosting configuration can find it",
     "runtime": "needs requests against a running, production-like deployment",
     "manual": "needs a reviewer who understands the application's intent",
 }
-ITEM_FIELDS = ("id", "title", "verify", "why", "applies_to", "detectability",
+ITEM_FIELDS = ("id", "title", "verify", "why", "applies_to", "checked_by",
                "asvs", "wstg", "cwe", "owasp", "evidence")
 
 TOP10 = {
@@ -139,6 +140,60 @@ ASVS_CHAPTERS = {
     16: "0x25-V16-Security-Logging-and-Error-Handling", 17: "0x26-V17-WebRTC",
 }
 
+# Names of the CWE entries this guide cites, as published at cwe.mitre.org (CWE 4.x).
+# Add an entry, copied from the CWE page, before citing a new weakness.
+CWE_NAMES = {
+    20: "Improper Input Validation",
+    22: "Improper Limitation of a Pathname to a Restricted Directory",
+    79: "Improper Neutralization of Input During Web Page Generation",
+    94: "Improper Control of Generation of Code",
+    116: "Improper Encoding or Escaping of Output",
+    178: "Improper Handling of Case Sensitivity",
+    200: "Exposure of Sensitive Information to an Unauthorized Actor",
+    201: "Insertion of Sensitive Information Into Sent Data",
+    209: "Generation of Error Message Containing Sensitive Information",
+    213: "Exposure of Sensitive Information Due to Incompatible Policies",
+    215: "Insertion of Sensitive Information Into Debugging Code",
+    248: "Uncaught Exception",
+    284: "Improper Access Control",
+    285: "Improper Authorization",
+    290: "Authentication Bypass by Spoofing",
+    306: "Missing Authentication for Critical Functionality",
+    349: "Acceptance of Extraneous Untrusted Data With Trusted Data",
+    352: "Cross-Site Request Forgery",
+    362: "Concurrent Execution using Shared Resource with Improper Synchronization",
+    400: "Uncontrolled Resource Consumption",
+    436: "Interpretation Conflict",
+    441: "Unintended Proxy or Intermediary",
+    444: "Inconsistent Interpretation of HTTP Requests",
+    488: "Exposure of Data Element to Wrong Session",
+    489: "Active Debug Code",
+    494: "Download of Code Without Integrity Check",
+    497: "Exposure of Sensitive System Information to an Unauthorized Control Sphere",
+    502: "Deserialization of Untrusted Data",
+    506: "Embedded Malicious Code",
+    522: "Insufficiently Protected Credentials",
+    524: "Use of Cache Containing Sensitive Information",
+    525: "Use of Web Browser Cache Containing Sensitive Information",
+    552: "Files or Directories Accessible to External Parties",
+    601: "URL Redirection to Untrusted Site",
+    639: "Authorization Bypass Through User-Controlled Key",
+    749: "Exposed Dangerous Method or Function",
+    770: "Allocation of Resources Without Limits or Throttling",
+    789: "Memory Allocation with Excessive Size Value",
+    807: "Reliance on Untrusted Inputs in a Security Decision",
+    829: "Inclusion of Functionality from Untrusted Control Sphere",
+    862: "Missing Authorization",
+    863: "Incorrect Authorization",
+    915: "Improperly Controlled Modification of Dynamically-Determined Object Attributes",
+    918: "Server-Side Request Forgery",
+    1059: "Insufficient Technical Documentation",
+    1104: "Use of Unmaintained Third Party Components",
+    1284: "Improper Validation of Specified Quantity in Input",
+    1321: "Improperly Controlled Modification of Object Prototype Attributes",
+    1336: "Improper Neutralization of Special Elements Used in a Template Engine",
+}
+
 AREA_ID = re.compile(r"^MFS-[A-Z]+$")
 ITEM_ID = re.compile(r"^(MFS-[A-Z]+)-(\d{2})$")
 ASVS_ID = re.compile(r"^(\d{1,2})\.\d{1,2}\.\d{1,2}$")
@@ -213,6 +268,9 @@ def load() -> tuple[dict, list[str]]:
             if value not in CICD:
                 errors.append(f"{where}: unknown CI/CD Security Risks id {value!r}")
         validate_asvs(where, area.get("asvs", []), errors)
+        for value in area.get("cwe", []):
+            if value not in CWE_NAMES:
+                errors.append(f"{where}: CWE-{value} is not in the CWE_NAMES table in scripts/build-docs.py")
         for value in area.get("wstg", []):
             if value not in WSTG:
                 errors.append(f"{where}: WSTG {value!r} is not in the WSTG table in scripts/build-docs.py")
@@ -263,9 +321,9 @@ def load() -> tuple[dict, list[str]]:
             elif item["id"] in seen:
                 errors.append(f"{where}: duplicate id {item['id']}")
             seen.add(item["id"])
-            for value in item["detectability"]:
-                if value not in DETECTABILITY:
-                    errors.append(f"{item['id']}: detectability {value!r} is not one of {sorted(DETECTABILITY)}")
+            for value in item["checked_by"]:
+                if value not in CHECKED_BY:
+                    errors.append(f"{item['id']}: checked_by {value!r} is not one of {sorted(CHECKED_BY)}")
             validate_asvs(item["id"], item["asvs"], errors)
             for value in item["wstg"]:
                 if value not in WSTG:
@@ -275,6 +333,8 @@ def load() -> tuple[dict, list[str]]:
                 if not m or m.group(1) not in API:
                     errors.append(f"{item['id']}: {value!r} is not an API Security Top 10 2023 id")
             for value in item["cwe"]:
+                if value not in CWE_NAMES:
+                    errors.append(f"{item['id']}: CWE-{value} is not in the CWE_NAMES table in scripts/build-docs.py")
                 if not isinstance(value, int):
                     errors.append(f"{item['id']}: CWE {value!r} must be a number")
             for value in item["evidence"]:
@@ -285,6 +345,14 @@ def load() -> tuple[dict, list[str]]:
                     pass  # reported above
                 elif area != entry.get("area") and area not in entry.get("also", []):
                     errors.append(f"{item['id']}: evidence {value} is assigned to {entry.get('area')} in the ledger, not {area}")
+        # every mapping an item uses must also appear in its area's mapping, so the two never drift
+        area_def = next((a for a in areas if a.get("id") == area), {})
+        for item in items:
+            for key, area_key, convert in (("asvs", "asvs", str), ("wstg", "wstg", str), ("cwe", "cwe", int),
+                                           ("owasp", "api", lambda v: v.split(":")[0])):
+                for value in item.get(key, []):
+                    if convert(value) not in area_def.get(area_key, []):
+                        errors.append(f"{item.get('id')}: {key} {value} is not in {area}'s mapping in data/areas.toml")
         checklist[area] = items
 
     return {"areas": areas, "ledger": ledger, "cited": cited, "checklist": checklist}, errors
@@ -333,8 +401,10 @@ def wstg_link(code: str, short: bool = True) -> str:
     return link(code, url, name) if short else link(f"{code} {name}", url)
 
 
-def cwe_link(number: int) -> str:
-    return f"[CWE-{number}](https://cwe.mitre.org/data/definitions/{number}.html)"
+def cwe_link(number: int, named: bool = False) -> str:
+    url = f"https://cwe.mitre.org/data/definitions/{number}.html"
+    name = CWE_NAMES.get(number, "")
+    return link(f"CWE-{number}: {name}", url) if named else link(f"CWE-{number}", url, name)
 
 
 def joined(values, render) -> str:
@@ -390,11 +460,13 @@ def related_section(area: dict, stats: dict) -> str:
     if area["wstg"]:
         lines.append("- **OWASP WSTG:** " + ", ".join(wstg_link(c, short=False) for c in area["wstg"]))
     if area["cwe"]:
-        lines.append("- **CWE:** " + ", ".join(cwe_link(n) for n in area["cwe"]))
+        lines.append("- **CWE:**")
+        lines += [f"  - {cwe_link(n, named=True)}" for n in sorted(area["cwe"])]
     evidence = (f"- **Evidence base:** {len(s['primary'])} advisories assigned to this area in the "
                 f"[ledger](../data/evidence.toml), from {len(mf)} metaframework families ({', '.join(mf)})")
     if sub:
-        evidence += f" and {len(sub)} composed or upstream components ({', '.join(sub)})"
+        noun = "component" if len(sub) == 1 else "components"
+        evidence += f" and {len(sub)} composed or upstream {noun} ({', '.join(sub)})"
     evidence += f"; {len(s['also'])} more illustrate it as a secondary area."
     lines += [evidence, RELATED_END]
     return "\n".join(lines)
@@ -426,10 +498,10 @@ def render_checklist(model: dict) -> str:
         "",
         "Items are not ranked. Select them by the features your application uses, listed under *Applies to*.",
         "",
-        "**Detectability** says how an item can be checked:",
+        "**Checked by** says how an item can be verified:",
         "",
     ]
-    for key, meaning in DETECTABILITY.items():
+    for key, meaning in CHECKED_BY.items():
         lines.append(f"- `{key}`: {meaning}.")
     lines += ["", "| Area | Items |", "|---|---|"]
     for area in model["areas"]:
@@ -445,16 +517,16 @@ def render_checklist(model: dict) -> str:
             continue
         lines += [f"## {area['id']}: {area['title']}", "",
                   f"Background, failure modes, and evidence: [{area['id']}]({area['page']}).", "",
-                  "| ID | Check | Detectability | ASVS |", "|---|---|---|---|"]
+                  "| ID | Check | Checked by | ASVS |", "|---|---|---|---|"]
         for item in items:
             lines.append(f"| [{item['id']}](#{item['id'].lower()}) | {item['title']} | "
-                         f"{', '.join(item['detectability'])} | {joined(item['asvs'], asvs_link)} |")
+                         f"{', '.join(item["checked_by"])} | {joined(item['asvs'], asvs_link)} |")
         lines.append("")
         for item in items:
             lines += [f"### {item['id']}", "", f"**{item['title']}**", "", flat(item["verify"]), "",
                       f"*Why it matters here:* {flat(item['why'])}", "",
                       f"- **Applies to:** {', '.join(item['applies_to'])}",
-                      f"- **Detectability:** {', '.join(item['detectability'])}"]
+                      f"- **Checked by:** {', '.join(item["checked_by"])}"]
             if item["asvs"]:
                 lines.append(f"- **ASVS {ASVS_VERSION}:** {', '.join(asvs_link(r) for r in item['asvs'])}")
             if item["wstg"]:
