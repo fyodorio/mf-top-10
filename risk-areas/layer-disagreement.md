@@ -1,4 +1,4 @@
-# MFB-VARIANT: Layers That Disagree About a Request
+# MFS-VARIANT: Layers That Disagree About a Request
 
 > A rule only holds if every layer reads the request the way the rule does.
 
@@ -7,13 +7,13 @@
 - **Detectability:** Difficult
 - **Technical impact:** Severe
 
-## The boundary
+## Where it hides
 
 A request to a metaframework application passes through several layers that each interpret it: CDN, reverse proxy, edge runtime, deployment adapter, middleware, route-rule matcher, router, renderer, the handler's own parameter helpers, and finally the filesystem. Each layer decides independently what path was requested, how it is decoded and normalized, which route and rendering mode it selects, and which headers matter.
 
 When two layers disagree, a correct rule is skipped. Middleware approves `/appX/admin` while the router serves `/admin`; a matcher compares mixed-case keys while the router is case-insensitive; a prefetch, data, or island transport reaches a page through a path the middleware never matched; an adapter honours a header the application never declared; a proxy and the framework disagree about where one response ends.
 
-This is distinct from a missing or wrong rule, which is [`MFB-ENTRY`](request-surface.md): here the rule exists, and the request reaches the resource without passing through it. When the disagreement makes a shared cache store the wrong thing, the impact belongs to [`MFB-SHARED`](shared-request-state.md); when it lets a request choose where the server connects or redirects, to [`MFB-DEST`](server-built-destinations.md).
+This is distinct from a missing or wrong rule, which is [`MFS-ENTRY`](request-surface.md): here the rule exists, and the request reaches the resource without passing through it. When the disagreement makes a shared cache store the wrong thing, the impact belongs to [`MFS-SHARED`](shared-request-state.md); when it lets a request choose where the server connects or redirects, to [`MFS-DEST`](server-built-destinations.md).
 
 ## Failure modes
 
@@ -30,7 +30,7 @@ This is distinct from a missing or wrong rule, which is [`MFB-ENTRY`](request-su
 ## Prevention and verification priorities
 
 1. Resolve each request to one canonical form once, at the first trusted layer, and reject anything that does not round-trip. Authorize against the resolved resource rather than a path string.
-2. Treat middleware and route rules as defense in depth. Repeat authorization at the data access point ([`MFB-ENTRY`](request-surface.md)), so a disagreement exposes nothing.
+2. Treat middleware and route rules as defense in depth. Repeat authorization at the data access point ([`MFS-ENTRY`](request-surface.md)), so a disagreement exposes nothing.
 3. Enumerate every request variant per route — HTML, JSON and data, RSC/Flight, islands, prefetch, redirect, static, locale, error, and action or function transports — and include each in authorization tests.
 4. Strip or overwrite framework-internal and adapter-specific headers at the edge. Treat a header the framework documents as internal as one an attacker will send.
 5. Fuzz path matching with case, encoding, double encoding, dot segments, backslashes, control characters, and base-path variants, and compare what the matcher saw with what the handler served.
@@ -38,7 +38,7 @@ This is distinct from a missing or wrong rule, which is [`MFB-ENTRY`](request-su
 
 ## Verification checklist
 
-Review items for this area, mapped to ASVS 5.0 and WSTG: [MFB-VARIANT checklist](../checklist.md#mfb-variant-layers-that-disagree-about-a-request).
+Review items for this area, mapped to ASVS 5.0 and WSTG: [MFS-VARIANT checklist](../checklist.md#mfs-variant-layers-that-disagree-about-a-request).
 
 ## Relevant CWEs
 
@@ -68,12 +68,12 @@ Review items for this area, mapped to ASVS 5.0 and WSTG: [MFB-VARIANT checklist]
 <!-- related:start -->
 ## Related guidance
 
-Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../crosswalk.md) shows all areas together.
+Generated from [`data/areas.toml`](../data/areas.toml); the [OWASP mapping](../mapping.md) shows all areas together.
 
 - **OWASP Top 10:2025:** [A01 Broken Access Control](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/), [A02 Security Misconfiguration](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/)
-- **OWASP API Security Top 10:2023:** [API8 Security Misconfiguration](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/)
+- **OWASP API Security Top 10:2023:** [API8:2023 Security Misconfiguration](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/)
 - **ASVS 5.0.0:** [1.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [4.1.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x13-V4-API-and-Web-Service.md), [4.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x13-V4-API-and-Web-Service.md), [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
-- **[WSTG](https://owasp.org/www-project-web-security-testing-guide/):** WSTG-ATHZ-02, WSTG-CONF-11
+- **OWASP WSTG:** [WSTG-ATHZ-02 Testing for Bypassing Authorization Schema](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/02-Bypassing_Authorization_Schema.md), [WSTG-CONF-11 Test for Path Confusion](https://github.com/OWASP/wstg/blob/master/document/06-Configuration_and_Deployment_Management/11-Path_Confusion.md)
 - **CWE:** [CWE-436](https://cwe.mitre.org/data/definitions/436.html), [CWE-444](https://cwe.mitre.org/data/definitions/444.html), [CWE-178](https://cwe.mitre.org/data/definitions/178.html), [CWE-22](https://cwe.mitre.org/data/definitions/22.html), [CWE-863](https://cwe.mitre.org/data/definitions/863.html)
 - **Evidence base:** 25 advisories assigned to this area in the [ledger](../data/evidence.toml), from 5 metaframework families (Astro, Next.js, Nuxt, Qwik, React Router) and 1 composed or upstream components (Nitro); 17 more illustrate it as a secondary area.
 <!-- related:end -->
@@ -82,4 +82,4 @@ Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../cross
 
 - [zhero: Next.js and the corrupt middleware](https://zhero-web-sec.github.io/research-and-things/nextjs-and-the-corrupt-middleware)
 - [zhero: React Router and the Remix’ed path](https://zhero-web-sec.github.io/research-and-things/react-router-and-the-remixed-path)
-- [Research references](../references.md#layer-disagreement-mfb-variant)
+- [Research references](../references.md#layer-disagreement-mfs-variant)

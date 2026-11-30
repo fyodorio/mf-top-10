@@ -1,11 +1,11 @@
-# Verification checklist source for one boundary area.
+# Verification checklist source for one risk area.
 # Edit this file, then run `python3 scripts/build-docs.py` to regenerate checklist.md.
 # Field reference: data/README.md
 
-area = "MFB-VARIANT"
+area = "MFS-VARIANT"
 
 [[item]]
-id = "MFB-VARIANT-01"
+id = "MFS-VARIANT-01"
 title = "Middleware is not the only authorization layer"
 verify = """
 Authorization enforced in middleware, proxies, or route rules is repeated at the data access point. Tests send the \
@@ -25,7 +25,7 @@ owasp = ["API5:2023"]
 evidence = ["CVE-2025-29927", "CVE-2026-44575", "CVE-2026-44573", "GHSA-2fxj-c3j7-rr69"]
 
 [[item]]
-id = "MFB-VARIANT-02"
+id = "MFS-VARIANT-02"
 title = "Path rules match the canonical path the router serves"
 verify = """
 Path-based rules (middleware matchers, route rules, rewrites, proxy scopes, base-path stripping) are evaluated \
@@ -46,7 +46,7 @@ owasp = []
 evidence = ["CVE-2026-53721", "CVE-2026-71315", "CVE-2026-114131", "CVE-2025-64765", "CVE-2025-66202", "CVE-2026-59731", "CVE-2026-84376", "GHSA-rhhp-7488-3qwf"]
 
 [[item]]
-id = "MFB-VARIANT-03"
+id = "MFS-VARIANT-03"
 title = "Request headers cannot change what is routed or rendered"
 verify = """
 Headers that a framework or deployment adapter uses internally to select a path, route, or rendering mode are \
@@ -66,10 +66,10 @@ owasp = []
 evidence = ["CVE-2025-29927", "CVE-2026-33768", "CVE-2025-43865"]
 
 [[item]]
-id = "MFB-VARIANT-04"
+id = "MFS-VARIANT-04"
 title = "Routing and authorization are verified on the production build and target"
 verify = """
-The tests for MFB-VARIANT-01 to 03 run against the production build, on each deployment target and operating \
+The tests for MFS-VARIANT-01 to 03 run against the production build, on each deployment target and operating \
 system in use, behind the production proxy. Differences between development and production builds, bundlers, \
 locale configurations, and filesystems are treated as findings.
 """

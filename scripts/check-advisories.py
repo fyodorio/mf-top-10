@@ -55,7 +55,7 @@ UA = "metaframework-app-security-guide-maintenance-check"
 
 
 def markdown_files() -> list[pathlib.Path]:
-    files = sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("boundaries/*.md"))
+    files = sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("risk-areas/*.md"))
     return [f for f in files if f.is_file()]
 
 
@@ -151,7 +151,7 @@ def check_kev(cves: set[str]) -> None:
             f"   {cve}  IN KEV  added {entry['dateAdded']}  "
             f"ransomware use: {ransomware}"
         )
-    print("   confirm each is still described accurately in the boundary pages")
+    print("   confirm each is still described accurately in the risk area pages")
 
 
 def check_epss(cves: set[str]) -> None:

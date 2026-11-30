@@ -1,4 +1,4 @@
-# MFB-ENTRY: The Request Surface the Framework Creates
+# MFS-ENTRY: The Request Surface the Framework Creates
 
 > If the framework can call it, so can an attacker.
 
@@ -7,7 +7,7 @@
 - **Detectability:** Average
 - **Technical impact:** Severe
 
-## The boundary
+## Where it hides
 
 A metaframework turns code into HTTP endpoints. Server functions and actions, loaders, route handlers, page data functions, server islands, partial-prerendering resume endpoints, image optimizers, manifests, and handlers registered by modules, plugins, and deployment adapters are all reachable by anyone who can construct the request — whether or not the application's UI links to them, and whether or not the application's source declares them.
 
@@ -15,7 +15,7 @@ Each of those endpoints accepts a request body in a format the framework chose: 
 
 In a separately built frontend and API, this surface is a deliverable someone designs, documents, and reviews. Here it is a side effect of file names, directives, export conventions, and defaults. This area covers who can invoke that surface, what they can make it do, how much it costs the server, and whether the application owner knows it exists.
 
-Middleware and route guards are useful for optimistic redirects and coarse filtering; they are not a sufficient authorization boundary for this surface. Why they fail is the subject of [`MFB-VARIANT`](layer-disagreement.md).
+Middleware and route guards are useful for optimistic redirects and coarse filtering; they are not a sufficient authorization boundary for this surface. Why they fail is the subject of [`MFS-VARIANT`](layer-disagreement.md).
 
 ## Failure modes
 
@@ -64,7 +64,7 @@ Middleware and route guards are useful for optimistic redirects and coarse filte
 
 ## Verification checklist
 
-Review items for this area, mapped to ASVS 5.0 and WSTG: [MFB-ENTRY checklist](../checklist.md#mfb-entry-the-request-surface-the-framework-creates).
+Review items for this area, mapped to ASVS 5.0 and WSTG: [MFS-ENTRY checklist](../checklist.md#mfs-entry-the-request-surface-the-framework-creates).
 
 ## Relevant CWEs
 
@@ -87,7 +87,7 @@ Review items for this area, mapped to ASVS 5.0 and WSTG: [MFB-ENTRY checklist](.
 
 - Four framework families with independent implementations published advisories in which a request-borne payload was deserialized into an invocation target: [CVE-2026-27971](https://github.com/advisories/GHSA-p9x5-jp3h-96mm) (Qwik `server$`, unauthenticated remote code execution from attacker-controlled QRL objects in an `application/qwik-json` body), [GHSA-9m65-766c-r333](https://github.com/advisories/GHSA-9m65-766c-r333) (TanStack Start, a server function invocable through a sibling function's client reference), [CVE-2026-71320](https://github.com/advisories/GHSA-9473-5f9j-94wq) (Nuxt server islands, an injected `template` prop compiled and executed in the server process when Vue's runtime compiler is enabled), and [CVE-2026-42211](https://github.com/advisories/GHSA-49rj-9fvp-4h2h) (React Router, constructor invocation through a vendored deserializer). Together they are design evidence rather than four implementation bugs: the abstraction that makes a server function look like a local call recurs across framework families, and so does the omission of a boundary where the wire format is parsed.
 - [CVE-2026-128119](https://github.com/advisories/GHSA-6cf5-gc4q-fm3x): SvelteKit's private `query.batch` functions could share a batch, passing one function's arguments to another. With TanStack Start above, a dispatcher paired a caller's arguments with a function other than the one the caller named.
-- [CVE-2025-55182](https://github.com/advisories/GHSA-9qr9-h5gf-34mp): a critical React Server Components deserialization defect reachable through any Next.js App Router deployment's server-function endpoint. Listed in the KEV catalog; see [`MFB-TOOLCHAIN`](toolchain-and-lifecycle.md) for why the upstream runtime makes it a supply-chain case as well.
+- [CVE-2025-55182](https://github.com/advisories/GHSA-9qr9-h5gf-34mp): a critical React Server Components deserialization defect reachable through any Next.js App Router deployment's server-function endpoint. Listed in the KEV catalog; see [`MFS-TOOLCHAIN`](toolchain-and-lifecycle.md) for why the upstream runtime makes it a supply-chain case as well.
 
 **Authorization at the endpoint, not the page**
 
@@ -120,21 +120,21 @@ Review items for this area, mapped to ASVS 5.0 and WSTG: [MFB-ENTRY checklist](.
 
 - [CVE-2026-64643](https://github.com/advisories/GHSA-955p-x3mx-jcvp): affected Next.js App Router builds disclosed Server Action and `use cache` endpoint identifiers to unauthenticated clients. The advisory's stated impact is reconnaissance within a broader attack chain — the attacker enumerated a surface the application owner may not have documented.
 - [CVE-2026-71314](https://github.com/advisories/GHSA-hxcr-hm88-mpq6): Nuxt island endpoint identifiers are predictable, non-secret digests, so an island is reachable without being linked. Obscurity is not an inventory boundary.
-- [GHSA-q7p4-cm8g-969j](https://github.com/analogjs/analog/security/advisories/GHSA-q7p4-cm8g-969j): the vulnerable Analog request handler was generated by `@analogjs/vite-plugin-nitro`, not written in the application. An inventory derived from application source cannot contain it; see [`MFB-DEST`](server-built-destinations.md) for its impact.
+- [GHSA-q7p4-cm8g-969j](https://github.com/analogjs/analog/security/advisories/GHSA-q7p4-cm8g-969j): the vulnerable Analog request handler was generated by `@analogjs/vite-plugin-nitro`, not written in the application. An inventory derived from application source cannot contain it; see [`MFS-DEST`](server-built-destinations.md) for its impact.
 
 <!-- related:start -->
 ## Related guidance
 
-Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../crosswalk.md) shows all areas together.
+Generated from [`data/areas.toml`](../data/areas.toml); the [OWASP mapping](../mapping.md) shows all areas together.
 
 - **OWASP Top 10:2025:** [A01 Broken Access Control](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/), [A08 Software or Data Integrity Failures](https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/), [A10 Mishandling of Exceptional Conditions](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/)
-- **OWASP API Security Top 10:2023:** [API1 Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/), [API3 Broken Object Property Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/), [API4 Unrestricted Resource Consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/), [API5 Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/), [API9 Improper Inventory Management](https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/)
+- **OWASP API Security Top 10:2023:** [API1:2023 Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/), [API3:2023 Broken Object Property Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/), [API4:2023 Unrestricted Resource Consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/), [API5:2023 Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/), [API9:2023 Improper Inventory Management](https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/)
 - **ASVS 5.0.0:** [1.5.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [3.5.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [3.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [8.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [15.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [15.3.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [16.5.4](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
-- **[WSTG](https://owasp.org/www-project-web-security-testing-guide/):** WSTG-ATHZ-02, WSTG-ATHZ-04, WSTG-SESS-05
+- **OWASP WSTG:** [WSTG-ATHZ-02 Testing for Bypassing Authorization Schema](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/02-Bypassing_Authorization_Schema.md), [WSTG-ATHZ-04 Testing for Insecure Direct Object References](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/04-Insecure_Direct_Object_References.md), [WSTG-SESS-05 Testing for Cross Site Request Forgery](https://github.com/OWASP/wstg/blob/master/document/10-Session_Management/05-Cross_Site_Request_Forgery.md)
 - **CWE:** [CWE-862](https://cwe.mitre.org/data/definitions/862.html), [CWE-863](https://cwe.mitre.org/data/definitions/863.html), [CWE-749](https://cwe.mitre.org/data/definitions/749.html), [CWE-352](https://cwe.mitre.org/data/definitions/352.html), [CWE-502](https://cwe.mitre.org/data/definitions/502.html), [CWE-400](https://cwe.mitre.org/data/definitions/400.html), [CWE-770](https://cwe.mitre.org/data/definitions/770.html), [CWE-248](https://cwe.mitre.org/data/definitions/248.html), [CWE-915](https://cwe.mitre.org/data/definitions/915.html)
 - **Evidence base:** 62 advisories assigned to this area in the [ledger](../data/evidence.toml), from 11 metaframework families (Astro, Next.js, Nuxt, Quasar, Qwik, React Router, RedwoodSDK, SolidStart, SvelteKit, TanStack Start, Waku) and 1 composed or upstream components (React); 10 more illustrate it as a secondary area.
 <!-- related:end -->
 
 ## Sources
 
-- [Research references](../references.md#request-surface-mfb-entry)
+- [Research references](../references.md#request-surface-mfs-entry)

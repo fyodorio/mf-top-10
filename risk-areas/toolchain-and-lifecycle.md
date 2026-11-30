@@ -1,4 +1,4 @@
-# MFB-TOOLCHAIN: Development, Build, and the Framework's Own Lifecycle
+# MFS-TOOLCHAIN: Development, Build, and the Framework's Own Lifecycle
 
 > The machinery that builds and serves the application during development is part of its attack surface, and so is the framework's release history.
 
@@ -7,7 +7,7 @@
 - **Detectability:** Average
 - **Technical impact:** Severe
 
-## The boundary
+## Where it hides
 
 A metaframework is not only a runtime dependency. It is also the development server every engineer runs, with devtools, hot-reload sockets, inspector RPC, error overlays, AI-agent endpoints, and a file server over the project; the build that executes plugins, compilers, adapters, and shell commands on developer machines and CI runners; and the generator of deployment artifacts such as route configuration, redirect files, and server bundles. Each of those handles secrets — environment files, cloud keys, registry tokens, session secrets — and each can be reached by something other than the developer: another local process, a LAN peer, a web page the developer visits, repository metadata, or a crawled link.
 
@@ -89,7 +89,7 @@ Review items for this area are not yet written; see the [roadmap](../roadmap.md)
 
 **Inherited, vendored, and upstream components**
 
-- [CVE-2025-55182](https://github.com/advisories/GHSA-9qr9-h5gf-34mp): a critical React Server Components deserialization defect reached every Next.js App Router deployment through its server-function endpoint (see [`MFB-ENTRY`](request-surface.md)). It is one of two advisories cited in this guide that appear in the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), added 2025-12-05 with known ransomware-campaign use. An upstream runtime defect in a shared serialization protocol has the widest blast radius, because every application on the runtime inherits it regardless of its own code. [GHSA-673q-mjm6-r5xr](https://github.com/advisories/GHSA-673q-mjm6-r5xr) and its upstream record [CVE-2026-126187](https://github.com/advisories/GHSA-xqc2-xf4c-x3h3) are a later case of the same kind, with no workaround.
+- [CVE-2025-55182](https://github.com/advisories/GHSA-9qr9-h5gf-34mp): a critical React Server Components deserialization defect reached every Next.js App Router deployment through its server-function endpoint (see [`MFS-ENTRY`](request-surface.md)). It is one of two advisories cited in this guide that appear in the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), added 2025-12-05 with known ransomware-campaign use. An upstream runtime defect in a shared serialization protocol has the widest blast radius, because every application on the runtime inherits it regardless of its own code. [GHSA-673q-mjm6-r5xr](https://github.com/advisories/GHSA-673q-mjm6-r5xr) and its upstream record [CVE-2026-126187](https://github.com/advisories/GHSA-xqc2-xf4c-x3h3) are a later case of the same kind, with no workaround.
 - [CVE-2026-42211](https://github.com/advisories/GHSA-49rj-9fvp-4h2h): unauthenticated remote code execution in React Router through a *vendored* copy of `turbo-stream` v2. A vendored component does not appear in the dependency graph under its own name.
 - [GHSA-2xp9-vwfh-vxw4](https://github.com/advisories/GHSA-2xp9-vwfh-vxw4) and [GHSA-26w7-cxv4-gfx2](https://github.com/advisories/GHSA-26w7-cxv4-gfx2): a heap overflow in `libheif` ([CVE-2026-84383](https://github.com/strukturag/libheif/security/advisories/GHSA-g89c-p67h-r497)), reached through `sharp`, produced unauthenticated remote code execution in both Next.js Image Optimization and Astro's default image service. The vulnerable code is a C library inside prebuilt binaries, so a dependency inventory names `sharp` and never `libheif`. [CVE-2026-96889](https://github.com/advisories/GHSA-2464-fhr4-w9xw), [CVE-2026-119347](https://github.com/advisories/GHSA-7qx7-33qx-rqx2), and [CVE-2026-94545](https://github.com/advisories/GHSA-vcvr-r3jv-pc5j) are further native and upstream defects Next.js image features inherited.
 
@@ -100,20 +100,20 @@ Review items for this area are not yet written; see the [roadmap](../roadmap.md)
 
 **Fixes that close the case, not the class**
 
-- [CVE-2026-71315](https://github.com/advisories/GHSA-hxvh-4h3w-prp9): published as an incomplete fix for a Nuxt route-rule bypass; an inventory recording a patched version is not evidence that the weakness is closed. The series it belongs to is in [`MFB-VARIANT`](layer-disagreement.md).
+- [CVE-2026-71315](https://github.com/advisories/GHSA-hxvh-4h3w-prp9): published as an incomplete fix for a Nuxt route-rule bypass; an inventory recording a patched version is not evidence that the weakness is closed. The series it belongs to is in [`MFS-VARIANT`](layer-disagreement.md).
 - [CVE-2026-53669](https://github.com/advisories/GHSA-wrjc-x8rr-h8h6) and [CVE-2026-55685](https://github.com/advisories/GHSA-chx6-hx7r-mcp5): two of four advisories in React Router's 2026-07-22 release that were follow-ups to earlier incomplete fixes, one published six months after the original. An upgrade performed in good faith can leave a variant open for months.
 - [CVE-2026-114130](https://github.com/advisories/GHSA-jjm6-p2m9-9w4x) and [CVE-2026-119199](https://github.com/advisories/GHSA-648h-gw55-m2g7): two of five Nuxt advisories published in October 2026 that affect Nuxt 3 and are fixed only in Nuxt 4; Nuxt 3 reached end of life on 2026-07-31. Five of the eight November Nuxt advisories repeated the pattern, including [CVE-2026-128076](https://github.com/advisories/GHSA-hf59-9xwc-2g4p) and [CVE-2026-128071](https://github.com/advisories/GHSA-f3x9-2chm-73c8), incomplete fixes for advisories Nuxt 3 had been patched for. An SCA tool reports such an application as vulnerable with no upgrade within its major version to offer.
 
 <!-- related:start -->
 ## Related guidance
 
-Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../crosswalk.md) shows all areas together.
+Generated from [`data/areas.toml`](../data/areas.toml); the [OWASP mapping](../mapping.md) shows all areas together.
 
 - **OWASP Top 10:2025:** [A02 Security Misconfiguration](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/), [A03 Software Supply Chain Failures](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/), [A08 Software or Data Integrity Failures](https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/)
-- **[OWASP Client-Side Security Risks](https://owasp.org/www-project-top-10-client-side-security-risks/) (candidate list):** 4. Vulnerable and Outdated Components
-- **[OWASP Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/):** CICD-SEC-03 Dependency Chain Abuse, CICD-SEC-04 Poisoned Pipeline Execution, CICD-SEC-09 Improper Artifact Integrity Validation
+- **OWASP Client-Side Security Risks (candidate list):** [C4 Vulnerable and Outdated Components](https://owasp.org/www-project-top-10-client-side-security-risks/)
+- **OWASP Top 10 CI/CD Security Risks:** [CICD-SEC-03 Dependency Chain Abuse](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse), [CICD-SEC-04 Poisoned Pipeline Execution](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-04-Poisoned-Pipeline-Execution), [CICD-SEC-09 Improper Artifact Integrity Validation](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-09-Improper-Artifact-Integrity-Validation)
 - **ASVS 5.0.0:** [13.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md), [13.4.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md), [15.1.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [15.1.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [15.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [15.2.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [15.2.4](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **[WSTG](https://owasp.org/www-project-web-security-testing-guide/):** WSTG-CONF-02
+- **OWASP WSTG:** [WSTG-CONF-02 Test Application Platform Configuration](https://github.com/OWASP/wstg/blob/master/document/06-Configuration_and_Deployment_Management/02-Application_Platform_Configuration.md)
 - **CWE:** [CWE-489](https://cwe.mitre.org/data/definitions/489.html), [CWE-506](https://cwe.mitre.org/data/definitions/506.html), [CWE-494](https://cwe.mitre.org/data/definitions/494.html), [CWE-829](https://cwe.mitre.org/data/definitions/829.html), [CWE-1104](https://cwe.mitre.org/data/definitions/1104.html), [CWE-552](https://cwe.mitre.org/data/definitions/552.html), [CWE-306](https://cwe.mitre.org/data/definitions/306.html)
 - **Evidence base:** 36 advisories assigned to this area in the [ledger](../data/evidence.toml), from 10 metaframework families (Astro, Next.js, Nuxt, Quasar, Qwik, React Router, SvelteKit, TanStack Start, UmiJS, Waku) and 2 composed or upstream components (color (npm), libheif); 16 more illustrate it as a secondary area.
 <!-- related:end -->
@@ -121,4 +121,4 @@ Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../cross
 ## Sources
 
 - [OWASP Node.js Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html)
-- [Research references](../references.md#toolchain-and-lifecycle-mfb-toolchain)
+- [Research references](../references.md#toolchain-and-lifecycle-mfs-toolchain)

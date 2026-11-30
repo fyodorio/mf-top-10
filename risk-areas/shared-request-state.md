@@ -1,4 +1,4 @@
-# MFB-SHARED: State Shared Across Requests
+# MFS-SHARED: State Shared Across Requests
 
 > Anything that outlives a request can carry one user's data to another.
 
@@ -7,13 +7,13 @@
 - **Detectability:** Difficult
 - **Technical impact:** Severe
 
-## The boundary
+## Where it hides
 
 A metaframework server is a long-lived process serving many users, fronted by caches it partly controls. Values can outlive the request that produced them in several places: module-scope variables, renderer contexts, batching and deduplication primitives, the framework's own data, fetch, payload, and `use cache` caches, incremental-regeneration stores, process-wide prototypes, and the browser and CDN caches the framework's response headers instruct.
 
 Each of those is keyed, explicitly or implicitly. When the key omits something that changed the response — a cookie, an authorization header, a tenant or root parameter, a request body, a draft-mode flag, a rendering variant — or when two different inputs produce the same key, one user's response is served to another. When the framework itself writes a permissive cache directive, an application whose own headers are correct is still shared.
 
-Often the trigger is a request variant that layers interpret differently ([`MFB-VARIANT`](layer-disagreement.md)); this area covers the persistence that turns that disagreement into cross-user disclosure, poisoning, or denial of service.
+Often the trigger is a request variant that layers interpret differently ([`MFS-VARIANT`](layer-disagreement.md)); this area covers the persistence that turns that disagreement into cross-user disclosure, poisoning, or denial of service.
 
 ## Failure modes
 
@@ -86,12 +86,12 @@ Review items for this area are not yet written; see the [roadmap](../roadmap.md)
 <!-- related:start -->
 ## Related guidance
 
-Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../crosswalk.md) shows all areas together.
+Generated from [`data/areas.toml`](../data/areas.toml); the [OWASP mapping](../mapping.md) shows all areas together.
 
 - **OWASP Top 10:2025:** [A02 Security Misconfiguration](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/), [A06 Insecure Design](https://top10.owasp.org/2025/A06_2025-Insecure_Design/)
-- **OWASP API Security Top 10:2023:** [API8 Security Misconfiguration](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/)
+- **OWASP API Security Top 10:2023:** [API8:2023 Security Misconfiguration](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/)
 - **ASVS 5.0.0:** [14.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x23-V14-Data-Protection.md), [14.2.5](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x23-V14-Data-Protection.md), [14.3.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x23-V14-Data-Protection.md), [15.3.6](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [15.4.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md), [15.4.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **[WSTG](https://owasp.org/www-project-web-security-testing-guide/):** WSTG-CONF-14
+- **OWASP WSTG:** [WSTG-CONF-14 Test for Web Cache Poisoning](https://github.com/OWASP/wstg/blob/master/document/06-Configuration_and_Deployment_Management/14-Web_Cache_Poisoning.md)
 - **CWE:** [CWE-524](https://cwe.mitre.org/data/definitions/524.html), [CWE-525](https://cwe.mitre.org/data/definitions/525.html), [CWE-362](https://cwe.mitre.org/data/definitions/362.html), [CWE-488](https://cwe.mitre.org/data/definitions/488.html), [CWE-1321](https://cwe.mitre.org/data/definitions/1321.html)
 - **Evidence base:** 28 advisories assigned to this area in the [ledger](../data/evidence.toml), from 9 metaframework families (Analog, Astro, Next.js, Nuxt, Quasar, Qwik, React Router, SolidStart, SvelteKit) and 2 composed or upstream components (Hono, Nitro); 7 more illustrate it as a secondary area.
 <!-- related:end -->
@@ -100,4 +100,4 @@ Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../cross
 
 - [zhero: Next.js, cache, and chains](https://zhero-web-sec.github.io/research-and-things/nextjs-cache-and-chains-the-stale-elixir)
 - [zhero: Nuxt payload cache poisoning](https://zhero-web-sec.github.io/research-and-things/nuxt-show-me-your-payload)
-- [Research references](../references.md#shared-request-state-mfb-shared)
+- [Research references](../references.md#shared-request-state-mfs-shared)

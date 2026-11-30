@@ -2,7 +2,7 @@
 # area it evidences. `python3 scripts/build-docs.py` fails if an advisory is linked but
 # missing here, or listed here but no longer linked. Field reference: data/README.md
 #
-#   area  primary boundary area (MFB-*), or one of:
+#   area  primary risk area (MFS-*), or one of:
 #           context   cited to explain a convention or the scope, not as evidence
 #           excluded  named only to record that it is deliberately not cited
 #           elsewhere evidence for a weakness this guide delegates; `ref` says where
@@ -12,239 +12,239 @@
 
 [advisories]
 
-# --- MFB-ENTRY: the request surface the framework creates -------------------------
-"CVE-2026-46342" = { area = "MFB-ENTRY", also = ["MFB-SHARED"], fw = "nuxt" }
-"CVE-2026-27971" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-97vv-h72q-2gvr" = { area = "MFB-ENTRY", also = ["MFB-VARIANT"], fw = "qwik" }
-"GHSA-9m65-766c-r333" = { area = "MFB-ENTRY", fw = "tanstack" }
-"CVE-2026-128119" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"GHSA-8mv7-9c27-98vc" = { area = "MFB-ENTRY", fw = "astro" }
-"CVE-2026-64643" = { area = "MFB-ENTRY", also = ["MFB-EXPOSE"], fw = "next" }
-"CVE-2026-94485" = { area = "MFB-ENTRY", fw = "next" }
-"CVE-2026-71320" = { area = "MFB-ENTRY", also = ["MFB-SINK"], fw = "nuxt" }
-"CVE-2025-55182" = { area = "MFB-ENTRY", also = ["MFB-TOOLCHAIN"], fw = "react" }
-"GHSA-673q-mjm6-r5xr" = { area = "MFB-ENTRY", also = ["MFB-TOOLCHAIN"], fw = "next" }
-"CVE-2026-126187" = { area = "MFB-ENTRY", also = ["MFB-TOOLCHAIN"], fw = "react" }
-"GHSA-qhgm-jj2j-75wj" = { area = "MFB-ENTRY", fw = "react-router" }
-"CVE-2026-102650" = { area = "MFB-ENTRY", fw = "nuxt" }
+# --- MFS-ENTRY: the request surface the framework creates -------------------------
+"CVE-2026-46342" = { area = "MFS-ENTRY", also = ["MFS-SHARED"], fw = "nuxt" }
+"CVE-2026-27971" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-97vv-h72q-2gvr" = { area = "MFS-ENTRY", also = ["MFS-VARIANT"], fw = "qwik" }
+"GHSA-9m65-766c-r333" = { area = "MFS-ENTRY", fw = "tanstack" }
+"CVE-2026-128119" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"GHSA-8mv7-9c27-98vc" = { area = "MFS-ENTRY", fw = "astro" }
+"CVE-2026-64643" = { area = "MFS-ENTRY", also = ["MFS-EXPOSE"], fw = "next" }
+"CVE-2026-94485" = { area = "MFS-ENTRY", fw = "next" }
+"CVE-2026-71320" = { area = "MFS-ENTRY", also = ["MFS-SINK"], fw = "nuxt" }
+"CVE-2025-55182" = { area = "MFS-ENTRY", also = ["MFS-TOOLCHAIN"], fw = "react" }
+"GHSA-673q-mjm6-r5xr" = { area = "MFS-ENTRY", also = ["MFS-TOOLCHAIN"], fw = "next" }
+"CVE-2026-126187" = { area = "MFS-ENTRY", also = ["MFS-TOOLCHAIN"], fw = "react" }
+"GHSA-qhgm-jj2j-75wj" = { area = "MFS-ENTRY", fw = "react-router" }
+"CVE-2026-102650" = { area = "MFS-ENTRY", fw = "nuxt" }
 # origin validation on server-function and action dispatch
-"CVE-2026-49455" = { area = "MFB-ENTRY", fw = "waku" }
-"CVE-2026-39371" = { area = "MFB-ENTRY", fw = "redwoodsdk" }
-"CVE-2026-42190" = { area = "MFB-ENTRY", fw = "redwoodsdk" }
-"GHSA-rvcp-xmfw-449r" = { area = "MFB-ENTRY", fw = "solidstart" }
-"CVE-2026-25151" = { area = "MFB-ENTRY", fw = "qwik" }
-"CVE-2026-25155" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-x842-j9mj-fffq" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-8wpx-2pj4-ggvx" = { area = "MFB-ENTRY", fw = "react-router" }
-"GHSA-qwww-vcr4-c8h2" = { area = "MFB-ENTRY", also = ["MFB-TOOLCHAIN"], fw = "react-router" }
+"CVE-2026-49455" = { area = "MFS-ENTRY", fw = "waku" }
+"CVE-2026-39371" = { area = "MFS-ENTRY", fw = "redwoodsdk" }
+"CVE-2026-42190" = { area = "MFS-ENTRY", fw = "redwoodsdk" }
+"GHSA-rvcp-xmfw-449r" = { area = "MFS-ENTRY", fw = "solidstart" }
+"CVE-2026-25151" = { area = "MFS-ENTRY", fw = "qwik" }
+"CVE-2026-25155" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-x842-j9mj-fffq" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-8wpx-2pj4-ggvx" = { area = "MFS-ENTRY", fw = "react-router" }
+"GHSA-qwww-vcr4-c8h2" = { area = "MFS-ENTRY", also = ["MFS-TOOLCHAIN"], fw = "react-router" }
 # payload limits, parse cost, and process crashes on framework transports
-"CVE-2024-56332" = { area = "MFB-ENTRY", fw = "next" }
-"CVE-2025-59472" = { area = "MFB-ENTRY", fw = "next" }
-"CVE-2026-44579" = { area = "MFB-ENTRY", fw = "next" }
-"CVE-2026-64641" = { area = "MFB-ENTRY", fw = "next" }
-"CVE-2026-64644" = { area = "MFB-ENTRY", fw = "next" }
-"CVE-2026-64646" = { area = "MFB-ENTRY", fw = "next" }
-"CVE-2026-94482" = { area = "MFB-ENTRY", fw = "next" }
-"GHSA-h3gv-c5rc-p453" = { area = "MFB-ENTRY", fw = "react" }
-"CVE-2026-71314" = { area = "MFB-ENTRY", fw = "nuxt" }
-"CVE-2026-71321" = { area = "MFB-ENTRY", fw = "nuxt" }
-"CVE-2026-128074" = { area = "MFB-ENTRY", also = ["MFB-SHARED"], fw = "nuxt" }
-"CVE-2026-55685" = { area = "MFB-ENTRY", also = ["MFB-TOOLCHAIN"], fw = "react-router" }
-"CVE-2026-34077" = { area = "MFB-ENTRY", fw = "react-router" }
-"GHSA-x8j4-g9rr-8j87" = { area = "MFB-ENTRY", fw = "react-router" }
-"GHSA-2rq8-3rm6-2w8f" = { area = "MFB-ENTRY", fw = "react-router" }
-"GHSA-mp5r-736v-j8x9" = { area = "MFB-ENTRY", also = ["MFB-TOOLCHAIN"], fw = "react-router" }
-"CVE-2026-66062" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"CVE-2026-22803" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"GHSA-88qp-p4qg-rqm6" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"GHSA-vrhm-gvg7-fpcf" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"GHSA-fpg4-jhqr-589c" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"GHSA-wqjv-9729-c5q2" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"CVE-2026-128120" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"CVE-2026-40073" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"CVE-2026-128117" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"CVE-2026-128123" = { area = "MFB-ENTRY", fw = "sveltekit" }
-"CVE-2026-29772" = { area = "MFB-ENTRY", fw = "astro" }
-"CVE-2026-27729" = { area = "MFB-ENTRY", fw = "astro" }
-"CVE-2026-102984" = { area = "MFB-ENTRY", fw = "astro" }
-"CVE-2026-106104" = { area = "MFB-ENTRY", fw = "quasar" }
-"CVE-2026-32701" = { area = "MFB-ENTRY", also = ["MFB-SHARED"], fw = "qwik" }
-"GHSA-7cgm-h9g4-2vrq" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-qg6q-pp92-r5q6" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-2v54-72rw-xh94" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-mvm8-x28h-fw3q" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-39vp-6542-fw43" = { area = "MFB-ENTRY", fw = "qwik" }
-"CVE-2026-84994" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-qv38-p6hv-9756" = { area = "MFB-ENTRY", fw = "qwik" }
-"GHSA-6wg2-9868-jhrw" = { area = "MFB-ENTRY", fw = "solidstart" }
+"CVE-2024-56332" = { area = "MFS-ENTRY", fw = "next" }
+"CVE-2025-59472" = { area = "MFS-ENTRY", fw = "next" }
+"CVE-2026-44579" = { area = "MFS-ENTRY", fw = "next" }
+"CVE-2026-64641" = { area = "MFS-ENTRY", fw = "next" }
+"CVE-2026-64644" = { area = "MFS-ENTRY", fw = "next" }
+"CVE-2026-64646" = { area = "MFS-ENTRY", fw = "next" }
+"CVE-2026-94482" = { area = "MFS-ENTRY", fw = "next" }
+"GHSA-h3gv-c5rc-p453" = { area = "MFS-ENTRY", fw = "react" }
+"CVE-2026-71314" = { area = "MFS-ENTRY", fw = "nuxt" }
+"CVE-2026-71321" = { area = "MFS-ENTRY", fw = "nuxt" }
+"CVE-2026-128074" = { area = "MFS-ENTRY", also = ["MFS-SHARED"], fw = "nuxt" }
+"CVE-2026-55685" = { area = "MFS-ENTRY", also = ["MFS-TOOLCHAIN"], fw = "react-router" }
+"CVE-2026-34077" = { area = "MFS-ENTRY", fw = "react-router" }
+"GHSA-x8j4-g9rr-8j87" = { area = "MFS-ENTRY", fw = "react-router" }
+"GHSA-2rq8-3rm6-2w8f" = { area = "MFS-ENTRY", fw = "react-router" }
+"GHSA-mp5r-736v-j8x9" = { area = "MFS-ENTRY", also = ["MFS-TOOLCHAIN"], fw = "react-router" }
+"CVE-2026-66062" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"CVE-2026-22803" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"GHSA-88qp-p4qg-rqm6" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"GHSA-vrhm-gvg7-fpcf" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"GHSA-fpg4-jhqr-589c" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"GHSA-wqjv-9729-c5q2" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"CVE-2026-128120" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"CVE-2026-40073" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"CVE-2026-128117" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"CVE-2026-128123" = { area = "MFS-ENTRY", fw = "sveltekit" }
+"CVE-2026-29772" = { area = "MFS-ENTRY", fw = "astro" }
+"CVE-2026-27729" = { area = "MFS-ENTRY", fw = "astro" }
+"CVE-2026-102984" = { area = "MFS-ENTRY", fw = "astro" }
+"CVE-2026-106104" = { area = "MFS-ENTRY", fw = "quasar" }
+"CVE-2026-32701" = { area = "MFS-ENTRY", also = ["MFS-SHARED"], fw = "qwik" }
+"GHSA-7cgm-h9g4-2vrq" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-qg6q-pp92-r5q6" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-2v54-72rw-xh94" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-mvm8-x28h-fw3q" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-39vp-6542-fw43" = { area = "MFS-ENTRY", fw = "qwik" }
+"CVE-2026-84994" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-qv38-p6hv-9756" = { area = "MFS-ENTRY", fw = "qwik" }
+"GHSA-6wg2-9868-jhrw" = { area = "MFS-ENTRY", fw = "solidstart" }
 
-# --- MFB-VARIANT: layers that disagree about a request ---------------------------
-"CVE-2025-29927" = { area = "MFB-VARIANT", also = ["MFB-ENTRY"], fw = "next" }
-"CVE-2026-44575" = { area = "MFB-VARIANT", also = ["MFB-ENTRY"], fw = "next" }
-"CVE-2026-44573" = { area = "MFB-VARIANT", also = ["MFB-ENTRY"], fw = "next" }
-"CVE-2026-64642" = { area = "MFB-VARIANT", fw = "next" }
-"CVE-2026-119348" = { area = "MFB-VARIANT", fw = "next" }
-"CVE-2026-75604" = { area = "MFB-VARIANT", fw = "next" }
-"CVE-2026-53721" = { area = "MFB-VARIANT", fw = "nuxt" }
-"CVE-2026-71315" = { area = "MFB-VARIANT", also = ["MFB-TOOLCHAIN"], fw = "nuxt" }
-"CVE-2026-114131" = { area = "MFB-VARIANT", fw = "nuxt" }
-"CVE-2026-114132" = { area = "MFB-VARIANT", also = ["MFB-TOOLCHAIN"], fw = "nuxt" }
-"CVE-2026-119200" = { area = "MFB-VARIANT", fw = "nuxt" }
-"CVE-2026-128077" = { area = "MFB-VARIANT", fw = "nuxt" }
-"CVE-2026-128071" = { area = "MFB-VARIANT", also = ["MFB-TOOLCHAIN"], fw = "nuxt" }
-"GHSA-w7gw-66vg-99gq" = { area = "MFB-VARIANT", fw = "nuxt" }
-"GHSA-2fxj-c3j7-rr69" = { area = "MFB-VARIANT", also = ["MFB-ENTRY", "MFB-TOOLCHAIN"], fw = "nuxt" }
-"GHSA-rhhp-7488-3qwf" = { area = "MFB-VARIANT", also = ["MFB-DEST"], fw = "nitro" }
-"CVE-2025-64765" = { area = "MFB-VARIANT", fw = "astro" }
-"CVE-2025-66202" = { area = "MFB-VARIANT", fw = "astro" }
-"CVE-2026-59731" = { area = "MFB-VARIANT", fw = "astro" }
-"CVE-2026-33768" = { area = "MFB-VARIANT", fw = "astro" }
-"CVE-2026-84376" = { area = "MFB-VARIANT", fw = "astro" }
-"CVE-2026-126364" = { area = "MFB-VARIANT", fw = "astro" }
-"GHSA-9824-6p99-rwwm" = { area = "MFB-VARIANT", also = ["MFB-ENTRY"], fw = "qwik" }
-"GHSA-7g9h-pv6m-p3mw" = { area = "MFB-VARIANT", fw = "qwik" }
-"CVE-2025-43865" = { area = "MFB-VARIANT", also = ["MFB-SHARED"], fw = "react-router" }
+# --- MFS-VARIANT: layers that disagree about a request ---------------------------
+"CVE-2025-29927" = { area = "MFS-VARIANT", also = ["MFS-ENTRY"], fw = "next" }
+"CVE-2026-44575" = { area = "MFS-VARIANT", also = ["MFS-ENTRY"], fw = "next" }
+"CVE-2026-44573" = { area = "MFS-VARIANT", also = ["MFS-ENTRY"], fw = "next" }
+"CVE-2026-64642" = { area = "MFS-VARIANT", fw = "next" }
+"CVE-2026-119348" = { area = "MFS-VARIANT", fw = "next" }
+"CVE-2026-75604" = { area = "MFS-VARIANT", fw = "next" }
+"CVE-2026-53721" = { area = "MFS-VARIANT", fw = "nuxt" }
+"CVE-2026-71315" = { area = "MFS-VARIANT", also = ["MFS-TOOLCHAIN"], fw = "nuxt" }
+"CVE-2026-114131" = { area = "MFS-VARIANT", fw = "nuxt" }
+"CVE-2026-114132" = { area = "MFS-VARIANT", also = ["MFS-TOOLCHAIN"], fw = "nuxt" }
+"CVE-2026-119200" = { area = "MFS-VARIANT", fw = "nuxt" }
+"CVE-2026-128077" = { area = "MFS-VARIANT", fw = "nuxt" }
+"CVE-2026-128071" = { area = "MFS-VARIANT", also = ["MFS-TOOLCHAIN"], fw = "nuxt" }
+"GHSA-w7gw-66vg-99gq" = { area = "MFS-VARIANT", fw = "nuxt" }
+"GHSA-2fxj-c3j7-rr69" = { area = "MFS-VARIANT", also = ["MFS-ENTRY", "MFS-TOOLCHAIN"], fw = "nuxt" }
+"GHSA-rhhp-7488-3qwf" = { area = "MFS-VARIANT", also = ["MFS-DEST"], fw = "nitro" }
+"CVE-2025-64765" = { area = "MFS-VARIANT", fw = "astro" }
+"CVE-2025-66202" = { area = "MFS-VARIANT", fw = "astro" }
+"CVE-2026-59731" = { area = "MFS-VARIANT", fw = "astro" }
+"CVE-2026-33768" = { area = "MFS-VARIANT", fw = "astro" }
+"CVE-2026-84376" = { area = "MFS-VARIANT", fw = "astro" }
+"CVE-2026-126364" = { area = "MFS-VARIANT", fw = "astro" }
+"GHSA-9824-6p99-rwwm" = { area = "MFS-VARIANT", also = ["MFS-ENTRY"], fw = "qwik" }
+"GHSA-7g9h-pv6m-p3mw" = { area = "MFS-VARIANT", fw = "qwik" }
+"CVE-2025-43865" = { area = "MFS-VARIANT", also = ["MFS-SHARED"], fw = "react-router" }
 
-# --- MFB-EXPOSE: data the server sends to the client -------------------------------
-"CVE-2025-55183" = { area = "MFB-EXPOSE", fw = "react" }
-"CVE-2026-119346" = { area = "MFB-EXPOSE", fw = "next" }
-"CVE-2024-56159" = { area = "MFB-EXPOSE", fw = "astro" }
-"CVE-2026-128118" = { area = "MFB-EXPOSE", fw = "sveltekit" }
-"CVE-2026-128075" = { area = "MFB-EXPOSE", also = ["MFB-TOOLCHAIN"], fw = "nuxt" }
+# --- MFS-EXPOSE: data the server sends to the client -------------------------------
+"CVE-2025-55183" = { area = "MFS-EXPOSE", fw = "react" }
+"CVE-2026-119346" = { area = "MFS-EXPOSE", fw = "next" }
+"CVE-2024-56159" = { area = "MFS-EXPOSE", fw = "astro" }
+"CVE-2026-128118" = { area = "MFS-EXPOSE", fw = "sveltekit" }
+"CVE-2026-128075" = { area = "MFS-EXPOSE", also = ["MFS-TOOLCHAIN"], fw = "nuxt" }
 
-# --- MFB-SINK: what the framework writes and runs in the browser -------------------
-"CVE-2025-32388" = { area = "MFB-SINK", fw = "sveltekit" }
-"CVE-2026-114061" = { area = "MFB-SINK", fw = "sveltekit" }
-"CVE-2026-128116" = { area = "MFB-SINK", fw = "sveltekit" }
-"CVE-2024-47885" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2025-64764" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-50146" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-126363" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-126362" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-126361" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-126365" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-41067" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-114128" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-114127" = { area = "MFB-SINK", fw = "astro" }
-"CVE-2026-44581" = { area = "MFB-SINK", also = ["MFB-SHARED"], fw = "next" }
-"CVE-2026-71318" = { area = "MFB-SINK", also = ["MFB-ENTRY"], fw = "nuxt" }
-"CVE-2026-114133" = { area = "MFB-SINK", also = ["MFB-TOOLCHAIN"], fw = "nuxt" }
-"CVE-2026-114130" = { area = "MFB-SINK", also = ["MFB-TOOLCHAIN"], fw = "nuxt" }
-"CVE-2026-53667" = { area = "MFB-SINK", also = ["MFB-TOOLCHAIN"], fw = "react-router" }
-"CVE-2026-53668" = { area = "MFB-SINK", fw = "react-router" }
-"CVE-2026-53666" = { area = "MFB-SINK", fw = "react-router" }
-"GHSA-mjj8-rxh9-q8f5" = { area = "MFB-SINK", fw = "react-router" }
-"CVE-2026-106102" = { area = "MFB-SINK", fw = "quasar" }
-"GHSA-rxmf-c4rq-fwr6" = { area = "MFB-SINK", fw = "quasar" }
-"GHSA-m43j-pwxc-mfqv" = { area = "MFB-SINK", fw = "quasar" }
-"CVE-2026-106101" = { area = "MFB-SINK", fw = "quasar" }
-"GHSA-6p98-c9vp-9m6w" = { area = "MFB-SINK", fw = "quasar" }
-"CVE-2026-25148" = { area = "MFB-SINK", fw = "qwik" }
-"GHSA-95rh-5545-x9pq" = { area = "MFB-SINK", fw = "qwik" }
-"GHSA-p68f-fr8f-93g9" = { area = "MFB-SINK", fw = "qwik" }
-"GHSA-xjvj-9xf4-x9rm" = { area = "MFB-SINK", fw = "qwik" }
-"GHSA-w326-c4gf-22j7" = { area = "MFB-SINK", fw = "qwik" }
-"GHSA-x4p8-jm2x-69rq" = { area = "MFB-SINK", fw = "qwik" }
-"CVE-2026-102989" = { area = "MFB-SINK", also = ["MFB-ENTRY"], fw = "tanstack" }
-"GHSA-h8wh-3724-5q95" = { area = "MFB-SINK", fw = "analog" }
+# --- MFS-SINK: what the framework writes and runs in the browser -------------------
+"CVE-2025-32388" = { area = "MFS-SINK", fw = "sveltekit" }
+"CVE-2026-114061" = { area = "MFS-SINK", fw = "sveltekit" }
+"CVE-2026-128116" = { area = "MFS-SINK", fw = "sveltekit" }
+"CVE-2024-47885" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2025-64764" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-50146" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-126363" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-126362" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-126361" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-126365" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-41067" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-114128" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-114127" = { area = "MFS-SINK", fw = "astro" }
+"CVE-2026-44581" = { area = "MFS-SINK", also = ["MFS-SHARED"], fw = "next" }
+"CVE-2026-71318" = { area = "MFS-SINK", also = ["MFS-ENTRY"], fw = "nuxt" }
+"CVE-2026-114133" = { area = "MFS-SINK", also = ["MFS-TOOLCHAIN"], fw = "nuxt" }
+"CVE-2026-114130" = { area = "MFS-SINK", also = ["MFS-TOOLCHAIN"], fw = "nuxt" }
+"CVE-2026-53667" = { area = "MFS-SINK", also = ["MFS-TOOLCHAIN"], fw = "react-router" }
+"CVE-2026-53668" = { area = "MFS-SINK", fw = "react-router" }
+"CVE-2026-53666" = { area = "MFS-SINK", fw = "react-router" }
+"GHSA-mjj8-rxh9-q8f5" = { area = "MFS-SINK", fw = "react-router" }
+"CVE-2026-106102" = { area = "MFS-SINK", fw = "quasar" }
+"GHSA-rxmf-c4rq-fwr6" = { area = "MFS-SINK", fw = "quasar" }
+"GHSA-m43j-pwxc-mfqv" = { area = "MFS-SINK", fw = "quasar" }
+"CVE-2026-106101" = { area = "MFS-SINK", fw = "quasar" }
+"GHSA-6p98-c9vp-9m6w" = { area = "MFS-SINK", fw = "quasar" }
+"CVE-2026-25148" = { area = "MFS-SINK", fw = "qwik" }
+"GHSA-95rh-5545-x9pq" = { area = "MFS-SINK", fw = "qwik" }
+"GHSA-p68f-fr8f-93g9" = { area = "MFS-SINK", fw = "qwik" }
+"GHSA-xjvj-9xf4-x9rm" = { area = "MFS-SINK", fw = "qwik" }
+"GHSA-w326-c4gf-22j7" = { area = "MFS-SINK", fw = "qwik" }
+"GHSA-x4p8-jm2x-69rq" = { area = "MFS-SINK", fw = "qwik" }
+"CVE-2026-102989" = { area = "MFS-SINK", also = ["MFS-ENTRY"], fw = "tanstack" }
+"GHSA-h8wh-3724-5q95" = { area = "MFS-SINK", fw = "analog" }
 
-# --- MFB-SHARED: state shared across requests --------------------------------------
-"CVE-2024-46982" = { area = "MFB-SHARED", also = ["MFB-VARIANT"], fw = "next" }
-"CVE-2025-32421" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-44576" = { area = "MFB-SHARED", also = ["MFB-VARIANT"], fw = "next" }
-"CVE-2026-44572" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-64648" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-64647" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-94543" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-94484" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-94544" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-103004" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-119349" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-119350" = { area = "MFB-SHARED", also = ["MFB-VARIANT"], fw = "next" }
-"CVE-2026-119351" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2026-119790" = { area = "MFB-SHARED", fw = "next" }
-"CVE-2025-27415" = { area = "MFB-SHARED", also = ["MFB-VARIANT"], fw = "nuxt" }
-"CVE-2026-71316" = { area = "MFB-SHARED", fw = "nuxt" }
-"CVE-2026-128076" = { area = "MFB-SHARED", also = ["MFB-TOOLCHAIN"], fw = "nuxt" }
-"GHSA-39r7-wfcx-99xg" = { area = "MFB-SHARED", fw = "nitro" }
-"CVE-2025-43864" = { area = "MFB-SHARED", also = ["MFB-VARIANT"], fw = "react-router" }
-"GHSA-hgv7-v322-mmgr" = { area = "MFB-SHARED", also = ["MFB-EXPOSE"], fw = "sveltekit" }
-"CVE-2026-27118" = { area = "MFB-SHARED", fw = "sveltekit" }
-"CVE-2026-41322" = { area = "MFB-SHARED", also = ["MFB-VARIANT"], fw = "astro" }
-"GHSA-83pw-83rq-5gh2" = { area = "MFB-SHARED", fw = "analog" }
-"GHSA-72w2-pxqp-6q93" = { area = "MFB-SHARED", fw = "solidstart" }
-"GHSA-j5fg-jh38-f8q6" = { area = "MFB-SHARED", fw = "quasar" }
-"GHSA-cvf2-p22x-xw37" = { area = "MFB-SHARED", also = ["MFB-ENTRY"], fw = "qwik" }
-"CVE-2026-59896" = { area = "MFB-SHARED", also = ["MFB-EXPOSE"], fw = "hono" }
-"CVE-2026-44457" = { area = "MFB-SHARED", fw = "hono" }
+# --- MFS-SHARED: state shared across requests --------------------------------------
+"CVE-2024-46982" = { area = "MFS-SHARED", also = ["MFS-VARIANT"], fw = "next" }
+"CVE-2025-32421" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-44576" = { area = "MFS-SHARED", also = ["MFS-VARIANT"], fw = "next" }
+"CVE-2026-44572" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-64648" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-64647" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-94543" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-94484" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-94544" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-103004" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-119349" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-119350" = { area = "MFS-SHARED", also = ["MFS-VARIANT"], fw = "next" }
+"CVE-2026-119351" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2026-119790" = { area = "MFS-SHARED", fw = "next" }
+"CVE-2025-27415" = { area = "MFS-SHARED", also = ["MFS-VARIANT"], fw = "nuxt" }
+"CVE-2026-71316" = { area = "MFS-SHARED", fw = "nuxt" }
+"CVE-2026-128076" = { area = "MFS-SHARED", also = ["MFS-TOOLCHAIN"], fw = "nuxt" }
+"GHSA-39r7-wfcx-99xg" = { area = "MFS-SHARED", fw = "nitro" }
+"CVE-2025-43864" = { area = "MFS-SHARED", also = ["MFS-VARIANT"], fw = "react-router" }
+"GHSA-hgv7-v322-mmgr" = { area = "MFS-SHARED", also = ["MFS-EXPOSE"], fw = "sveltekit" }
+"CVE-2026-27118" = { area = "MFS-SHARED", fw = "sveltekit" }
+"CVE-2026-41322" = { area = "MFS-SHARED", also = ["MFS-VARIANT"], fw = "astro" }
+"GHSA-83pw-83rq-5gh2" = { area = "MFS-SHARED", fw = "analog" }
+"GHSA-72w2-pxqp-6q93" = { area = "MFS-SHARED", fw = "solidstart" }
+"GHSA-j5fg-jh38-f8q6" = { area = "MFS-SHARED", fw = "quasar" }
+"GHSA-cvf2-p22x-xw37" = { area = "MFS-SHARED", also = ["MFS-ENTRY"], fw = "qwik" }
+"CVE-2026-59896" = { area = "MFS-SHARED", also = ["MFS-EXPOSE"], fw = "hono" }
+"CVE-2026-44457" = { area = "MFS-SHARED", fw = "hono" }
 
-# --- MFB-DEST: destinations the server builds from a request ----------------------
-"CVE-2024-34351" = { area = "MFB-DEST", fw = "next" }
-"CVE-2026-64645" = { area = "MFB-DEST", fw = "next" }
-"CVE-2026-64649" = { area = "MFB-DEST", fw = "next" }
-"CVE-2026-94483" = { area = "MFB-DEST", fw = "next" }
-"CVE-2024-42352" = { area = "MFB-DEST", fw = "nuxt" }
-"GHSA-p4h3-4h99-9665" = { area = "MFB-DEST", also = ["MFB-VARIANT"], fw = "nuxt" }
-"GHSA-pqxc-r4h5-jc95" = { area = "MFB-DEST", also = ["MFB-VARIANT"], fw = "nitro" }
-"CVE-2025-64525" = { area = "MFB-DEST", also = ["MFB-VARIANT"], fw = "astro" }
-"CVE-2026-102983" = { area = "MFB-DEST", fw = "astro" }
-"CVE-2026-25545" = { area = "MFB-DEST", fw = "astro" }
-"CVE-2026-54299" = { area = "MFB-DEST", fw = "astro" }
-"GHSA-m8p5-r7qv-cx4c" = { area = "MFB-DEST", fw = "astro" }
-"CVE-2025-67647" = { area = "MFB-DEST", fw = "sveltekit" }
-"GHSA-prjg-x2qj-wj3g" = { area = "MFB-DEST", fw = "sveltekit" }
-"CVE-2026-114060" = { area = "MFB-DEST", also = ["MFB-VARIANT"], fw = "sveltekit" }
-"GHSA-q7p4-cm8g-969j" = { area = "MFB-DEST", also = ["MFB-VARIANT", "MFB-ENTRY"], fw = "analog" }
-"GHSA-8mxp-f253-7mw4" = { area = "MFB-DEST", fw = "redwoodsdk" }
-"CVE-2026-49456" = { area = "MFB-DEST", fw = "waku" }
-"CVE-2025-31137" = { area = "MFB-DEST", also = ["MFB-SHARED"], fw = "react-router" }
-"CVE-2026-53669" = { area = "MFB-DEST", also = ["MFB-TOOLCHAIN"], fw = "react-router" }
-"GHSA-7m2v-44vx-v55w" = { area = "MFB-DEST", fw = "react-router" }
-"GHSA-666v-h3xv-69cv" = { area = "MFB-DEST", also = ["MFB-SHARED"], fw = "qwik" }
-"GHSA-86w3-6rh7-mmxq" = { area = "MFB-DEST", also = ["MFB-VARIANT"], fw = "qwik" }
-"GHSA-4355-7hm8-p747" = { area = "MFB-DEST", also = ["MFB-VARIANT"], fw = "qwik" }
-"GHSA-456c-5fgm-92x2" = { area = "MFB-DEST", also = ["MFB-VARIANT"], fw = "qwik" }
+# --- MFS-DEST: destinations the server builds from a request ----------------------
+"CVE-2024-34351" = { area = "MFS-DEST", fw = "next" }
+"CVE-2026-64645" = { area = "MFS-DEST", fw = "next" }
+"CVE-2026-64649" = { area = "MFS-DEST", fw = "next" }
+"CVE-2026-94483" = { area = "MFS-DEST", fw = "next" }
+"CVE-2024-42352" = { area = "MFS-DEST", fw = "nuxt" }
+"GHSA-p4h3-4h99-9665" = { area = "MFS-DEST", also = ["MFS-VARIANT"], fw = "nuxt" }
+"GHSA-pqxc-r4h5-jc95" = { area = "MFS-DEST", also = ["MFS-VARIANT"], fw = "nitro" }
+"CVE-2025-64525" = { area = "MFS-DEST", also = ["MFS-VARIANT"], fw = "astro" }
+"CVE-2026-102983" = { area = "MFS-DEST", fw = "astro" }
+"CVE-2026-25545" = { area = "MFS-DEST", fw = "astro" }
+"CVE-2026-54299" = { area = "MFS-DEST", fw = "astro" }
+"GHSA-m8p5-r7qv-cx4c" = { area = "MFS-DEST", fw = "astro" }
+"CVE-2025-67647" = { area = "MFS-DEST", fw = "sveltekit" }
+"GHSA-prjg-x2qj-wj3g" = { area = "MFS-DEST", fw = "sveltekit" }
+"CVE-2026-114060" = { area = "MFS-DEST", also = ["MFS-VARIANT"], fw = "sveltekit" }
+"GHSA-q7p4-cm8g-969j" = { area = "MFS-DEST", also = ["MFS-VARIANT", "MFS-ENTRY"], fw = "analog" }
+"GHSA-8mxp-f253-7mw4" = { area = "MFS-DEST", fw = "redwoodsdk" }
+"CVE-2026-49456" = { area = "MFS-DEST", fw = "waku" }
+"CVE-2025-31137" = { area = "MFS-DEST", also = ["MFS-SHARED"], fw = "react-router" }
+"CVE-2026-53669" = { area = "MFS-DEST", also = ["MFS-TOOLCHAIN"], fw = "react-router" }
+"GHSA-7m2v-44vx-v55w" = { area = "MFS-DEST", fw = "react-router" }
+"GHSA-666v-h3xv-69cv" = { area = "MFS-DEST", also = ["MFS-SHARED"], fw = "qwik" }
+"GHSA-86w3-6rh7-mmxq" = { area = "MFS-DEST", also = ["MFS-VARIANT"], fw = "qwik" }
+"GHSA-4355-7hm8-p747" = { area = "MFS-DEST", also = ["MFS-VARIANT"], fw = "qwik" }
+"GHSA-456c-5fgm-92x2" = { area = "MFS-DEST", also = ["MFS-VARIANT"], fw = "qwik" }
 
-# --- MFB-TOOLCHAIN: development, build, and the framework's own lifecycle ----------
+# --- MFS-TOOLCHAIN: development, build, and the framework's own lifecycle ----------
 # development servers and tools
-"CVE-2025-24360" = { area = "MFB-TOOLCHAIN", also = ["MFB-EXPOSE"], fw = "nuxt" }
-"CVE-2024-23657" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2024-34344" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2026-71319" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2026-72744" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2026-119198" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2026-119199" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2026-119201" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2026-128070" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2026-128072" = { area = "MFB-TOOLCHAIN", fw = "nuxt" }
-"CVE-2025-64757" = { area = "MFB-TOOLCHAIN", fw = "astro" }
-"CVE-2025-64745" = { area = "MFB-TOOLCHAIN", also = ["MFB-SINK"], fw = "astro" }
-"CVE-2026-106106" = { area = "MFB-TOOLCHAIN", also = ["MFB-SINK"], fw = "quasar" }
-"CVE-2026-106105" = { area = "MFB-TOOLCHAIN", fw = "quasar" }
-"CVE-2026-94486" = { area = "MFB-TOOLCHAIN", fw = "next" }
-"GHSA-jwmj-4f62-cfw5" = { area = "MFB-TOOLCHAIN", also = ["MFB-DEST"], fw = "qwik" }
-"GHSA-5fj8-c8mx-6xrm" = { area = "MFB-TOOLCHAIN", fw = "qwik" }
-"GHSA-pm8x-mx56-g395" = { area = "MFB-TOOLCHAIN", fw = "qwik" }
-"CVE-2026-114063" = { area = "MFB-TOOLCHAIN", also = ["MFB-VARIANT"], fw = "sveltekit" }
+"CVE-2025-24360" = { area = "MFS-TOOLCHAIN", also = ["MFS-EXPOSE"], fw = "nuxt" }
+"CVE-2024-23657" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2024-34344" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2026-71319" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2026-72744" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2026-119198" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2026-119199" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2026-119201" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2026-128070" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2026-128072" = { area = "MFS-TOOLCHAIN", fw = "nuxt" }
+"CVE-2025-64757" = { area = "MFS-TOOLCHAIN", fw = "astro" }
+"CVE-2025-64745" = { area = "MFS-TOOLCHAIN", also = ["MFS-SINK"], fw = "astro" }
+"CVE-2026-106106" = { area = "MFS-TOOLCHAIN", also = ["MFS-SINK"], fw = "quasar" }
+"CVE-2026-106105" = { area = "MFS-TOOLCHAIN", fw = "quasar" }
+"CVE-2026-94486" = { area = "MFS-TOOLCHAIN", fw = "next" }
+"GHSA-jwmj-4f62-cfw5" = { area = "MFS-TOOLCHAIN", also = ["MFS-DEST"], fw = "qwik" }
+"GHSA-5fj8-c8mx-6xrm" = { area = "MFS-TOOLCHAIN", fw = "qwik" }
+"GHSA-pm8x-mx56-g395" = { area = "MFS-TOOLCHAIN", fw = "qwik" }
+"CVE-2026-114063" = { area = "MFS-TOOLCHAIN", also = ["MFS-VARIANT"], fw = "sveltekit" }
 # build steps and generated artifacts
-"CVE-2026-16492" = { area = "MFB-TOOLCHAIN", fw = "umijs" }
-"GHSA-4g84-qfwg-r9wx" = { area = "MFB-TOOLCHAIN", fw = "qwik" }
-"CVE-2026-106109" = { area = "MFB-TOOLCHAIN", fw = "quasar" }
-"GHSA-f8wh-5425-35vx" = { area = "MFB-TOOLCHAIN", fw = "quasar" }
-"CVE-2026-128121" = { area = "MFB-TOOLCHAIN", also = ["MFB-VARIANT"], fw = "sveltekit" }
-"CVE-2026-128122" = { area = "MFB-TOOLCHAIN", also = ["MFB-DEST"], fw = "sveltekit" }
+"CVE-2026-16492" = { area = "MFS-TOOLCHAIN", fw = "umijs" }
+"GHSA-4g84-qfwg-r9wx" = { area = "MFS-TOOLCHAIN", fw = "qwik" }
+"CVE-2026-106109" = { area = "MFS-TOOLCHAIN", fw = "quasar" }
+"GHSA-f8wh-5425-35vx" = { area = "MFS-TOOLCHAIN", fw = "quasar" }
+"CVE-2026-128121" = { area = "MFS-TOOLCHAIN", also = ["MFS-VARIANT"], fw = "sveltekit" }
+"CVE-2026-128122" = { area = "MFS-TOOLCHAIN", also = ["MFS-DEST"], fw = "sveltekit" }
 # publishing, CI, vendored and inherited components
-"CVE-2025-59143" = { area = "MFB-TOOLCHAIN", fw = "color" }
-"CVE-2026-45321" = { area = "MFB-TOOLCHAIN", fw = "tanstack" }
-"GHSA-j47w-4mr3-8gq6" = { area = "MFB-TOOLCHAIN", fw = "astro" }
-"GHSA-gr7v-jghp-mwvf" = { area = "MFB-TOOLCHAIN", fw = "waku" }
-"CVE-2026-42211" = { area = "MFB-TOOLCHAIN", also = ["MFB-ENTRY"], fw = "react-router" }
-"GHSA-2xp9-vwfh-vxw4" = { area = "MFB-TOOLCHAIN", fw = "next" }
-"GHSA-26w7-cxv4-gfx2" = { area = "MFB-TOOLCHAIN", fw = "astro" }
-"CVE-2026-84383" = { area = "MFB-TOOLCHAIN", fw = "libheif" }
-"CVE-2026-94545" = { area = "MFB-TOOLCHAIN", fw = "next" }
-"CVE-2026-96889" = { area = "MFB-TOOLCHAIN", fw = "next" }
-"CVE-2026-119347" = { area = "MFB-TOOLCHAIN", fw = "next" }
+"CVE-2025-59143" = { area = "MFS-TOOLCHAIN", fw = "color" }
+"CVE-2026-45321" = { area = "MFS-TOOLCHAIN", fw = "tanstack" }
+"GHSA-j47w-4mr3-8gq6" = { area = "MFS-TOOLCHAIN", fw = "astro" }
+"GHSA-gr7v-jghp-mwvf" = { area = "MFS-TOOLCHAIN", fw = "waku" }
+"CVE-2026-42211" = { area = "MFS-TOOLCHAIN", also = ["MFS-ENTRY"], fw = "react-router" }
+"GHSA-2xp9-vwfh-vxw4" = { area = "MFS-TOOLCHAIN", fw = "next" }
+"GHSA-26w7-cxv4-gfx2" = { area = "MFS-TOOLCHAIN", fw = "astro" }
+"CVE-2026-84383" = { area = "MFS-TOOLCHAIN", fw = "libheif" }
+"CVE-2026-94545" = { area = "MFS-TOOLCHAIN", fw = "next" }
+"CVE-2026-96889" = { area = "MFS-TOOLCHAIN", fw = "next" }
+"CVE-2026-119347" = { area = "MFS-TOOLCHAIN", fw = "next" }
 
 # --- not evidence for an area -------------------------------------------------------
 "CVE-2026-22817" = { area = "elsewhere", ref = "ASVS 5.0 V9 Self-contained Tokens", fw = "hono" }

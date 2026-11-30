@@ -1,4 +1,4 @@
-# MFB-SINK: What the Framework Writes and Runs in the Browser
+# MFS-SINK: What the Framework Writes and Runs in the Browser
 
 > A framework API that writes markup is an output sink, and its escaping is part of your attack surface.
 
@@ -7,7 +7,7 @@
 - **Detectability:** Average
 - **Technical impact:** Severe
 
-## The boundary
+## Where it hides
 
 Component frameworks escape interpolated text by default, and application teams learn to rely on it. But a metaframework writes a great deal of markup on the application's behalf, outside ordinary component interpolation: the document shell, `<head>` and metadata tags, serialized state inside `<script>` elements, slot and island wrappers, dynamic element names, prerendered meta tags, redirects, links, and the client router that runs after hydration. Each of those is an output context with its own escaping rules, implemented by the framework.
 
@@ -83,16 +83,16 @@ Review items for this area are not yet written; see the [roadmap](../roadmap.md)
 <!-- related:start -->
 ## Related guidance
 
-Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../crosswalk.md) shows all areas together.
+Generated from [`data/areas.toml`](../data/areas.toml); the [OWASP mapping](../mapping.md) shows all areas together.
 
 - **OWASP Top 10:2025:** [A05 Injection](https://top10.owasp.org/2025/A05_2025-Injection/)
-- **[OWASP Client-Side Security Risks](https://owasp.org/www-project-top-10-client-side-security-risks/) (candidate list):** 2. DOM-based XSS, 9. Not Using Standard Browser Security Controls
+- **OWASP Client-Side Security Risks (candidate list):** [C2 DOM-based XSS](https://owasp.org/www-project-top-10-client-side-security-risks/), [C9 Not Using Standard Browser Security Controls](https://owasp.org/www-project-top-10-client-side-security-risks/)
 - **ASVS 5.0.0:** [1.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [1.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [1.2.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [1.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [1.3.5](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [1.3.7](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [3.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [3.2.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [3.4.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [3.7.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md)
-- **[WSTG](https://owasp.org/www-project-web-security-testing-guide/):** WSTG-INJT-01, WSTG-INJT-02, WSTG-CLNT-01, WSTG-CLNT-04, WSTG-CLNT-15
+- **OWASP WSTG:** [WSTG-INJT-01 Testing for Reflected Cross Site Scripting](https://github.com/OWASP/wstg/blob/master/document/11-Injection/01-Reflected_Cross_Site_Scripting.md), [WSTG-INJT-02 Testing for Stored Cross Site Scripting](https://github.com/OWASP/wstg/blob/master/document/11-Injection/02-Stored_Cross_Site_Scripting.md), [WSTG-CLNT-01 Testing for DOM-Based Cross Site Scripting](https://github.com/OWASP/wstg/blob/master/document/15-Client-side/01-DOM-based_Cross_Site_Scripting.md), [WSTG-CLNT-04 Testing for Client-side URL Redirect](https://github.com/OWASP/wstg/blob/master/document/15-Client-side/04-Client-side_URL_Redirect.md), [WSTG-CLNT-15 Testing for DOM Clobbering](https://github.com/OWASP/wstg/blob/master/document/15-Client-side/15-DOM_Clobbering.md)
 - **CWE:** [CWE-79](https://cwe.mitre.org/data/definitions/79.html), [CWE-94](https://cwe.mitre.org/data/definitions/94.html), [CWE-116](https://cwe.mitre.org/data/definitions/116.html), [CWE-601](https://cwe.mitre.org/data/definitions/601.html), [CWE-1336](https://cwe.mitre.org/data/definitions/1336.html)
 - **Evidence base:** 34 advisories assigned to this area in the [ledger](../data/evidence.toml), from 9 metaframework families (Analog, Astro, Next.js, Nuxt, Quasar, Qwik, React Router, SvelteKit, TanStack Start); 3 more illustrate it as a secondary area.
 <!-- related:end -->
 
 ## Sources
 
-- [Research references](../references.md#framework-output-sinks-mfb-sink)
+- [Research references](../references.md#framework-output-sinks-mfs-sink)

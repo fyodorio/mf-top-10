@@ -1,4 +1,4 @@
-# MFB-DEST: Destinations the Server Builds from a Request
+# MFS-DEST: Destinations the Server Builds from a Request
 
 > Where the server connects, and where it sends the browser, is never taken from the request.
 
@@ -7,13 +7,13 @@
 - **Detectability:** Average
 - **Technical impact:** Severe
 
-## The boundary
+## Where it hides
 
 Metaframeworks make the server an HTTP client in many places the application did not write as fetch calls: image optimizers and icon fetchers, rewrites and proxy route rules, self-fetches during rendering and prerendering, error-page fetches, server actions that follow redirects, realtime transports, and adapters that reconstruct the request's absolute URL from `Host` and `X-Forwarded-*` headers. The same reconstruction feeds the redirects and absolute links the framework emits to the browser.
 
 Wherever any part of that destination — scheme, host, port, path prefix — comes from the request, the attacker chooses where the server connects or where the browser is sent. Outbound, that is server-side request forgery against internal services and cloud metadata; toward the browser, it is open redirect and poisoned absolute URLs. Both have one root cause: the origin of a request, or of a destination, taken from input rather than configured.
 
-Whether a request *should be accepted* from another origin — CSRF on server functions — is the inbound half of origin trust and belongs to [`MFB-ENTRY`](request-surface.md).
+Whether a request *should be accepted* from another origin — CSRF on server functions — is the inbound half of origin trust and belongs to [`MFS-ENTRY`](request-surface.md).
 
 ## Failure modes
 
@@ -78,12 +78,12 @@ Review items for this area are not yet written; see the [roadmap](../roadmap.md)
 <!-- related:start -->
 ## Related guidance
 
-Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../crosswalk.md) shows all areas together.
+Generated from [`data/areas.toml`](../data/areas.toml); the [OWASP mapping](../mapping.md) shows all areas together.
 
 - **OWASP Top 10:2025:** [A01 Broken Access Control](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)
-- **OWASP API Security Top 10:2023:** [API7 Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
+- **OWASP API Security Top 10:2023:** [API7:2023 Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
 - **ASVS 5.0.0:** [1.3.6](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [3.7.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [4.1.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x13-V4-API-and-Web-Service.md), [13.2.4](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md), [13.2.5](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md), [15.3.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **[WSTG](https://owasp.org/www-project-web-security-testing-guide/):** WSTG-INJT-16, WSTG-INJT-18, WSTG-CLNT-04
+- **OWASP WSTG:** [WSTG-INJT-16 Testing for Host Header Injection](https://github.com/OWASP/wstg/blob/master/document/11-Injection/16-Host_Header_Injection.md), [WSTG-INJT-18 Testing for Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/18-Server-Side_Request_Forgery.md), [WSTG-CLNT-04 Testing for Client-side URL Redirect](https://github.com/OWASP/wstg/blob/master/document/15-Client-side/04-Client-side_URL_Redirect.md)
 - **CWE:** [CWE-918](https://cwe.mitre.org/data/definitions/918.html), [CWE-601](https://cwe.mitre.org/data/definitions/601.html), [CWE-441](https://cwe.mitre.org/data/definitions/441.html)
 - **Evidence base:** 25 advisories assigned to this area in the [ledger](../data/evidence.toml), from 9 metaframework families (Analog, Astro, Next.js, Nuxt, Qwik, React Router, RedwoodSDK, SvelteKit, Waku) and 1 composed or upstream components (Nitro); 3 more illustrate it as a secondary area.
 <!-- related:end -->
@@ -91,4 +91,4 @@ Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../cross
 ## Sources
 
 - [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
-- [Research references](../references.md#server-built-destinations-mfb-dest)
+- [Research references](../references.md#server-built-destinations-mfs-dest)

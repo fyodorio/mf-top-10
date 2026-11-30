@@ -15,34 +15,34 @@ Items are not ranked. Select them by the features your application uses, listed 
 
 | Area | Items |
 |---|---|
-| [MFB-ENTRY](#mfb-entry-the-request-surface-the-framework-creates): The Request Surface the Framework Creates | 10 |
-| [MFB-VARIANT](#mfb-variant-layers-that-disagree-about-a-request): Layers That Disagree About a Request | 4 |
-| MFB-EXPOSE: Data the Server Sends to the Client | not yet written |
-| MFB-SINK: What the Framework Writes and Runs in the Browser | not yet written |
-| MFB-SHARED: State Shared Across Requests | not yet written |
-| MFB-DEST: Destinations the Server Builds from a Request | not yet written |
-| MFB-TOOLCHAIN: Development, Build, and the Framework's Own Lifecycle | not yet written |
+| [MFS-ENTRY](#mfs-entry-the-request-surface-the-framework-creates): The Request Surface the Framework Creates | 10 |
+| [MFS-VARIANT](#mfs-variant-layers-that-disagree-about-a-request): Layers That Disagree About a Request | 4 |
+| MFS-EXPOSE: Data the Server Sends to the Client | not yet written |
+| MFS-SINK: What the Framework Writes and Runs in the Browser | not yet written |
+| MFS-SHARED: State Shared Across Requests | not yet written |
+| MFS-DEST: Destinations the Server Builds from a Request | not yet written |
+| MFS-TOOLCHAIN: Development, Build, and the Framework's Own Lifecycle | not yet written |
 
 To add or change items, see [data/README.md](data/README.md).
 
-## MFB-ENTRY: The Request Surface the Framework Creates
+## MFS-ENTRY: The Request Surface the Framework Creates
 
-Background, failure modes, and evidence: [MFB-ENTRY](boundaries/request-surface.md).
+Background, failure modes, and evidence: [MFS-ENTRY](risk-areas/request-surface.md).
 
 | ID | Check | Detectability | ASVS |
 |---|---|---|---|
-| [MFB-ENTRY-01](#mfb-entry-01) | Every server entry point authorizes on its own | static, manual | 8.2.1, 8.3.1 |
-| [MFB-ENTRY-02](#mfb-entry-02) | Object, tenant, and property access is checked, not just authentication | manual, runtime | 8.2.2, 8.2.3, 8.4.1 |
-| [MFB-ENTRY-03](#mfb-entry-03) | Request input is bound through explicit field allowlists | static | 15.3.3 |
-| [MFB-ENTRY-04](#mfb-entry-04) | Only intentionally exposed server functions are invocable | static, runtime | 1.5.2, 8.2.1, 15.2.1 |
-| [MFB-ENTRY-05](#mfb-entry-05) | State-changing server functions reject cross-site requests | config, runtime | 3.5.1, 3.5.3 |
-| [MFB-ENTRY-06](#mfb-entry-06) | Every transport has its own size, depth, and cost limits | config, runtime | 15.2.2 |
-| [MFB-ENTRY-07](#mfb-entry-07) | A malformed request fails the request, not the process | runtime, config | 16.5.3, 16.5.4 |
-| [MFB-ENTRY-08](#mfb-entry-08) | The endpoint inventory comes from build output, not source | static, runtime | 15.2.3 |
-| [MFB-ENTRY-09](#mfb-entry-09) | Security controls are active in the pipeline that actually ships | config, runtime | 8.3.1 |
-| [MFB-ENTRY-10](#mfb-entry-10) | Negative authorization tests cover every sensitive operation | runtime | 8.2.1, 8.2.2, 8.4.1 |
+| [MFS-ENTRY-01](#mfs-entry-01) | Every server entry point authorizes on its own | static, manual | [8.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md) |
+| [MFS-ENTRY-02](#mfs-entry-02) | Object, tenant, and property access is checked, not just authentication | manual, runtime | [8.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.2.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.4.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md) |
+| [MFS-ENTRY-03](#mfs-entry-03) | Request input is bound through explicit field allowlists | static | [15.3.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md) |
+| [MFS-ENTRY-04](#mfs-entry-04) | Only intentionally exposed server functions are invocable | static, runtime | [1.5.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [8.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [15.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md) |
+| [MFS-ENTRY-05](#mfs-entry-05) | State-changing server functions reject cross-site requests | config, runtime | [3.5.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [3.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md) |
+| [MFS-ENTRY-06](#mfs-entry-06) | Every transport has its own size, depth, and cost limits | config, runtime | [15.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md) |
+| [MFS-ENTRY-07](#mfs-entry-07) | A malformed request fails the request, not the process | runtime, config | [16.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md), [16.5.4](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md) |
+| [MFS-ENTRY-08](#mfs-entry-08) | The endpoint inventory comes from build output, not source | static, runtime | [15.2.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md) |
+| [MFS-ENTRY-09](#mfs-entry-09) | Security controls are active in the pipeline that actually ships | config, runtime | [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md) |
+| [MFS-ENTRY-10](#mfs-entry-10) | Negative authorization tests cover every sensitive operation | runtime | [8.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.4.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md) |
 
-### MFB-ENTRY-01
+### MFS-ENTRY-01
 
 **Every server entry point authorizes on its own**
 
@@ -53,12 +53,12 @@ Each server function or action, route handler, loader, API endpoint, server isla
 - **Applies to:** server functions and actions, route handlers, loaders, server islands
 - **Detectability:** static, manual
 - **ASVS 5.0.0:** [8.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
-- **WSTG:** WSTG-ATHZ-02
-- **API Security Top 10:** API5:2023
+- **WSTG:** [WSTG-ATHZ-02 Testing for Bypassing Authorization Schema](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/02-Bypassing_Authorization_Schema.md)
+- **API Security Top 10:** [API5:2023 Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
 - **CWE:** [CWE-862](https://cwe.mitre.org/data/definitions/862.html)
 - **Evidence:** [CVE-2026-46342](https://github.com/advisories/GHSA-g8wj-3cr3-6w7v), [GHSA-97vv-h72q-2gvr](https://github.com/QwikDev/qwik/security/advisories/GHSA-97vv-h72q-2gvr), [CVE-2026-94485](https://github.com/advisories/GHSA-f87g-xv8r-7p7x)
 
-### MFB-ENTRY-02
+### MFS-ENTRY-02
 
 **Object, tenant, and property access is checked, not just authentication**
 
@@ -69,12 +69,12 @@ Server functions and loaders that take an identifier check that the current prin
 - **Applies to:** server functions and actions, loaders, multi-tenant applications
 - **Detectability:** manual, runtime
 - **ASVS 5.0.0:** [8.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.2.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.4.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
-- **WSTG:** WSTG-ATHZ-04
-- **API Security Top 10:** API1:2023, API3:2023
+- **WSTG:** [WSTG-ATHZ-04 Testing for Insecure Direct Object References](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/04-Insecure_Direct_Object_References.md)
+- **API Security Top 10:** [API1:2023 Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/), [API3:2023 Broken Object Property Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/)
 - **CWE:** [CWE-639](https://cwe.mitre.org/data/definitions/639.html)
 - **Evidence:** application-level pattern; no framework advisory cited
 
-### MFB-ENTRY-03
+### MFS-ENTRY-03
 
 **Request input is bound through explicit field allowlists**
 
@@ -85,11 +85,11 @@ Form data, action arguments, and JSON bodies pass through a schema that lists al
 - **Applies to:** server functions and actions, form actions
 - **Detectability:** static
 - **ASVS 5.0.0:** [15.3.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **API Security Top 10:** API3:2023
+- **API Security Top 10:** [API3:2023 Broken Object Property Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/)
 - **CWE:** [CWE-915](https://cwe.mitre.org/data/definitions/915.html)
 - **Evidence:** application-level pattern; no framework advisory cited
 
-### MFB-ENTRY-04
+### MFS-ENTRY-04
 
 **Only intentionally exposed server functions are invocable**
 
@@ -100,11 +100,11 @@ The set of server functions reachable over HTTP matches the set the application 
 - **Applies to:** server functions and actions, RPC transports
 - **Detectability:** static, runtime
 - **ASVS 5.0.0:** [1.5.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [8.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [15.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **API Security Top 10:** API5:2023
+- **API Security Top 10:** [API5:2023 Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
 - **CWE:** [CWE-749](https://cwe.mitre.org/data/definitions/749.html), [CWE-502](https://cwe.mitre.org/data/definitions/502.html)
 - **Evidence:** [CVE-2026-27971](https://github.com/advisories/GHSA-p9x5-jp3h-96mm), [GHSA-9m65-766c-r333](https://github.com/advisories/GHSA-9m65-766c-r333), [CVE-2026-128119](https://github.com/advisories/GHSA-6cf5-gc4q-fm3x), [CVE-2026-71320](https://github.com/advisories/GHSA-9473-5f9j-94wq), [CVE-2026-42211](https://github.com/advisories/GHSA-49rj-9fvp-4h2h)
 
-### MFB-ENTRY-05
+### MFS-ENTRY-05
 
 **State-changing server functions reject cross-site requests**
 
@@ -115,11 +115,11 @@ Every server function, action, and form handler that changes state rejects reque
 - **Applies to:** server functions and actions, form actions
 - **Detectability:** config, runtime
 - **ASVS 5.0.0:** [3.5.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md), [3.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md)
-- **WSTG:** WSTG-SESS-05
+- **WSTG:** [WSTG-SESS-05 Testing for Cross Site Request Forgery](https://github.com/OWASP/wstg/blob/master/document/10-Session_Management/05-Cross_Site_Request_Forgery.md)
 - **CWE:** [CWE-352](https://cwe.mitre.org/data/definitions/352.html)
 - **Evidence:** [CVE-2026-49455](https://github.com/advisories/GHSA-75w3-gmqx-993q), [CVE-2026-39371](https://github.com/advisories/GHSA-x8rx-789c-2pxq), [CVE-2026-42190](https://github.com/advisories/GHSA-m2m6-cff5-3w7c), [GHSA-rvcp-xmfw-449r](https://github.com/solidjs/solid-start/security/advisories/GHSA-rvcp-xmfw-449r), [CVE-2026-25151](https://github.com/advisories/GHSA-r666-8gjf-4v5f), [GHSA-x842-j9mj-fffq](https://github.com/QwikDev/qwik/security/advisories/GHSA-x842-j9mj-fffq)
 
-### MFB-ENTRY-06
+### MFS-ENTRY-06
 
 **Every transport has its own size, depth, and cost limits**
 
@@ -130,11 +130,11 @@ Each body-accepting transport — server functions, actions, islands, data and r
 - **Applies to:** server functions and actions, server islands, deployment adapters
 - **Detectability:** config, runtime
 - **ASVS 5.0.0:** [15.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **API Security Top 10:** API4:2023
+- **API Security Top 10:** [API4:2023 Unrestricted Resource Consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
 - **CWE:** [CWE-770](https://cwe.mitre.org/data/definitions/770.html), [CWE-1284](https://cwe.mitre.org/data/definitions/1284.html)
 - **Evidence:** [CVE-2026-29772](https://github.com/advisories/GHSA-3rmj-9m5h-8fpv), [CVE-2026-27729](https://github.com/advisories/GHSA-jm64-8m5q-4qh8), [CVE-2026-40073](https://github.com/advisories/GHSA-2crg-3p73-43xp), [GHSA-39vp-6542-fw43](https://github.com/QwikDev/qwik/security/advisories/GHSA-39vp-6542-fw43), [CVE-2026-22803](https://github.com/advisories/GHSA-j2f3-wq62-6q46), [CVE-2026-71321](https://github.com/advisories/GHSA-9pgf-384g-p7mv)
 
-### MFB-ENTRY-07
+### MFS-ENTRY-07
 
 **A malformed request fails the request, not the process**
 
@@ -145,11 +145,11 @@ Malformed, truncated, or abandoned requests to every transport return an error w
 - **Applies to:** server functions and actions, streamed rendering, self-hosted Node servers
 - **Detectability:** runtime, config
 - **ASVS 5.0.0:** [16.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md), [16.5.4](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
-- **API Security Top 10:** API4:2023
+- **API Security Top 10:** [API4:2023 Unrestricted Resource Consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
 - **CWE:** [CWE-248](https://cwe.mitre.org/data/definitions/248.html)
 - **Evidence:** [CVE-2026-84994](https://github.com/advisories/GHSA-x586-xvc8-g7q6), [GHSA-qv38-p6hv-9756](https://github.com/QwikDev/qwik/security/advisories/GHSA-qv38-p6hv-9756), [GHSA-6wg2-9868-jhrw](https://github.com/solidjs/solid-start/security/advisories/GHSA-6wg2-9868-jhrw)
 
-### MFB-ENTRY-08
+### MFS-ENTRY-08
 
 **The endpoint inventory comes from build output, not source**
 
@@ -160,11 +160,11 @@ The inventory of reachable server functions, routes, and handlers is generated f
 - **Applies to:** all server entry points, deployment adapters, framework modules and plugins
 - **Detectability:** static, runtime
 - **ASVS 5.0.0:** [15.2.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **API Security Top 10:** API9:2023
+- **API Security Top 10:** [API9:2023 Improper Inventory Management](https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/)
 - **CWE:** [CWE-1059](https://cwe.mitre.org/data/definitions/1059.html)
 - **Evidence:** [CVE-2026-64643](https://github.com/advisories/GHSA-955p-x3mx-jcvp), [CVE-2026-71314](https://github.com/advisories/GHSA-hxcr-hm88-mpq6), [GHSA-q7p4-cm8g-969j](https://github.com/analogjs/analog/security/advisories/GHSA-q7p4-cm8g-969j), [CVE-2026-102650](https://github.com/advisories/GHSA-xxrh-5hgg-gj4h)
 
-### MFB-ENTRY-09
+### MFS-ENTRY-09
 
 **Security controls are active in the pipeline that actually ships**
 
@@ -178,7 +178,7 @@ Origin checks, authentication middleware, and other request-level controls are c
 - **CWE:** [CWE-284](https://cwe.mitre.org/data/definitions/284.html)
 - **Evidence:** [GHSA-8mv7-9c27-98vc](https://github.com/advisories/GHSA-8mv7-9c27-98vc)
 
-### MFB-ENTRY-10
+### MFS-ENTRY-10
 
 **Negative authorization tests cover every sensitive operation**
 
@@ -189,23 +189,23 @@ Automated tests call each sensitive server function, action, loader, and endpoin
 - **Applies to:** all server entry points
 - **Detectability:** runtime
 - **ASVS 5.0.0:** [8.2.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.2.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md), [8.4.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
-- **WSTG:** WSTG-ATHZ-02, WSTG-ATHZ-03, WSTG-ATHZ-04
-- **API Security Top 10:** API1:2023, API5:2023
+- **WSTG:** [WSTG-ATHZ-02 Testing for Bypassing Authorization Schema](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/02-Bypassing_Authorization_Schema.md), [WSTG-ATHZ-03 Testing for Privilege Escalation](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/03-Privilege_Escalation.md), [WSTG-ATHZ-04 Testing for Insecure Direct Object References](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/04-Insecure_Direct_Object_References.md)
+- **API Security Top 10:** [API1:2023 Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/), [API5:2023 Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
 - **CWE:** [CWE-285](https://cwe.mitre.org/data/definitions/285.html)
 - **Evidence:** application-level pattern; no framework advisory cited
 
-## MFB-VARIANT: Layers That Disagree About a Request
+## MFS-VARIANT: Layers That Disagree About a Request
 
-Background, failure modes, and evidence: [MFB-VARIANT](boundaries/layer-disagreement.md).
+Background, failure modes, and evidence: [MFS-VARIANT](risk-areas/layer-disagreement.md).
 
 | ID | Check | Detectability | ASVS |
 |---|---|---|---|
-| [MFB-VARIANT-01](#mfb-variant-01) | Middleware is not the only authorization layer | static, runtime | 8.3.1 |
-| [MFB-VARIANT-02](#mfb-variant-02) | Path rules match the canonical path the router serves | runtime, config | 1.5.3, 8.3.1 |
-| [MFB-VARIANT-03](#mfb-variant-03) | Request headers cannot change what is routed or rendered | config, runtime | 4.1.3 |
-| [MFB-VARIANT-04](#mfb-variant-04) | Routing and authorization are verified on the production build and target | runtime | 1.5.3, 8.3.1 |
+| [MFS-VARIANT-01](#mfs-variant-01) | Middleware is not the only authorization layer | static, runtime | [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md) |
+| [MFS-VARIANT-02](#mfs-variant-02) | Path rules match the canonical path the router serves | runtime, config | [1.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md) |
+| [MFS-VARIANT-03](#mfs-variant-03) | Request headers cannot change what is routed or rendered | config, runtime | [4.1.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x13-V4-API-and-Web-Service.md) |
+| [MFS-VARIANT-04](#mfs-variant-04) | Routing and authorization are verified on the production build and target | runtime | [1.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md) |
 
-### MFB-VARIANT-01
+### MFS-VARIANT-01
 
 **Middleware is not the only authorization layer**
 
@@ -216,12 +216,12 @@ Authorization enforced in middleware, proxies, or route rules is repeated at the
 - **Applies to:** middleware and proxies, route rules, data routes, prefetch and RSC requests, server islands
 - **Detectability:** static, runtime
 - **ASVS 5.0.0:** [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
-- **WSTG:** WSTG-ATHZ-02
-- **API Security Top 10:** API5:2023
+- **WSTG:** [WSTG-ATHZ-02 Testing for Bypassing Authorization Schema](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/02-Bypassing_Authorization_Schema.md)
+- **API Security Top 10:** [API5:2023 Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
 - **CWE:** [CWE-863](https://cwe.mitre.org/data/definitions/863.html)
 - **Evidence:** [CVE-2025-29927](https://github.com/advisories/GHSA-f82v-jwr5-mffw), [CVE-2026-44575](https://github.com/advisories/GHSA-267c-6grr-h53f), [CVE-2026-44573](https://github.com/advisories/GHSA-36qx-fr4f-26g5), [GHSA-2fxj-c3j7-rr69](https://github.com/nuxt/nuxt/security/advisories/GHSA-2fxj-c3j7-rr69)
 
-### MFB-VARIANT-02
+### MFS-VARIANT-02
 
 **Path rules match the canonical path the router serves**
 
@@ -232,11 +232,11 @@ Path-based rules (middleware matchers, route rules, rewrites, proxy scopes, base
 - **Applies to:** middleware and proxies, route rules, i18n routing, base paths
 - **Detectability:** runtime, config
 - **ASVS 5.0.0:** [1.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
-- **WSTG:** WSTG-ATHZ-02, WSTG-CONF-11
+- **WSTG:** [WSTG-ATHZ-02 Testing for Bypassing Authorization Schema](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/02-Bypassing_Authorization_Schema.md), [WSTG-CONF-11 Test for Path Confusion](https://github.com/OWASP/wstg/blob/master/document/06-Configuration_and_Deployment_Management/11-Path_Confusion.md)
 - **CWE:** [CWE-178](https://cwe.mitre.org/data/definitions/178.html), [CWE-436](https://cwe.mitre.org/data/definitions/436.html), [CWE-863](https://cwe.mitre.org/data/definitions/863.html)
 - **Evidence:** [CVE-2026-53721](https://github.com/advisories/GHSA-mm7m-92g8-7m47), [CVE-2026-71315](https://github.com/advisories/GHSA-hxvh-4h3w-prp9), [CVE-2026-114131](https://github.com/advisories/GHSA-6gq8-jgmh-3ffp), [CVE-2025-64765](https://github.com/advisories/GHSA-ggxq-hp9w-j794), [CVE-2025-66202](https://github.com/advisories/GHSA-whqg-ppgf-wp8c), [CVE-2026-59731](https://github.com/advisories/GHSA-vj59-8hwv-xxmv), [CVE-2026-84376](https://github.com/advisories/GHSA-376h-93r7-7g6f), [GHSA-rhhp-7488-3qwf](https://github.com/nitrojs/nitro/security/advisories/GHSA-rhhp-7488-3qwf)
 
-### MFB-VARIANT-03
+### MFS-VARIANT-03
 
 **Request headers cannot change what is routed or rendered**
 
@@ -247,21 +247,21 @@ Headers that a framework or deployment adapter uses internally to select a path,
 - **Applies to:** deployment adapters, middleware and proxies, ISR and serverless functions
 - **Detectability:** config, runtime
 - **ASVS 5.0.0:** [4.1.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x13-V4-API-and-Web-Service.md)
-- **WSTG:** WSTG-ATHZ-02
+- **WSTG:** [WSTG-ATHZ-02 Testing for Bypassing Authorization Schema](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/02-Bypassing_Authorization_Schema.md)
 - **CWE:** [CWE-807](https://cwe.mitre.org/data/definitions/807.html)
 - **Evidence:** [CVE-2025-29927](https://github.com/advisories/GHSA-f82v-jwr5-mffw), [CVE-2026-33768](https://github.com/advisories/GHSA-mr6q-rp88-fx84), [CVE-2025-43865](https://github.com/advisories/GHSA-cpj6-fhp6-mr6j)
 
-### MFB-VARIANT-04
+### MFS-VARIANT-04
 
 **Routing and authorization are verified on the production build and target**
 
-The tests for MFB-VARIANT-01 to 03 run against the production build, on each deployment target and operating system in use, behind the production proxy. Differences between development and production builds, bundlers, locale configurations, and filesystems are treated as findings.
+The tests for MFS-VARIANT-01 to 03 run against the production build, on each deployment target and operating system in use, behind the production proxy. Differences between development and production builds, bundlers, locale configurations, and filesystems are treated as findings.
 
 *Why it matters here:* Bundler choice, locale count, build mode, and the host filesystem have each decided whether a rule applied, so a rule verified in development says little about the deployed combination.
 
 - **Applies to:** bundlers, deployment adapters, i18n routing, self-hosted servers
 - **Detectability:** runtime
 - **ASVS 5.0.0:** [1.5.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
-- **WSTG:** WSTG-CONF-11
+- **WSTG:** [WSTG-CONF-11 Test for Path Confusion](https://github.com/OWASP/wstg/blob/master/document/06-Configuration_and_Deployment_Management/11-Path_Confusion.md)
 - **CWE:** [CWE-436](https://cwe.mitre.org/data/definitions/436.html)
 - **Evidence:** [CVE-2026-64642](https://github.com/advisories/GHSA-6gpp-xcg3-4w24), [GHSA-9824-6p99-rwwm](https://github.com/QwikDev/qwik/security/advisories/GHSA-9824-6p99-rwwm), [CVE-2026-75604](https://github.com/advisories/GHSA-p293-qw3h-jr36), [CVE-2026-126364](https://github.com/advisories/GHSA-r3h5-4585-7x3w)

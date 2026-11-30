@@ -1,5 +1,5 @@
-# Boundary area definitions and their crosswalk to other OWASP guidance.
-# The crosswalk page and each boundary page's "Related guidance" section are generated
+# Risk area definitions and their mapping to other OWASP guidance.
+# The mapping page and each risk area page's "Related guidance" section are generated
 # from this file by `python3 scripts/build-docs.py`. Field reference: data/README.md
 #
 # Identifiers checked against their sources on 2026-11-23:
@@ -11,9 +11,9 @@
 #   WSTG               master branch, which the "latest" web edition is built from
 
 [[area]]
-id = "MFB-ENTRY"
+id = "MFS-ENTRY"
 title = "The Request Surface the Framework Creates"
-page = "boundaries/request-surface.md"
+page = "risk-areas/request-surface.md"
 principle = "If the framework can call it, so can an attacker."
 top10 = ["A01", "A08", "A10"]
 api = ["API1", "API3", "API4", "API5", "API9"]
@@ -24,9 +24,9 @@ wstg = ["WSTG-ATHZ-02", "WSTG-ATHZ-04", "WSTG-SESS-05"]
 cwe = [862, 863, 749, 352, 502, 400, 770, 248, 915]
 
 [[area]]
-id = "MFB-VARIANT"
+id = "MFS-VARIANT"
 title = "Layers That Disagree About a Request"
-page = "boundaries/layer-disagreement.md"
+page = "risk-areas/layer-disagreement.md"
 principle = "A rule only holds if every layer reads the request the way the rule does."
 top10 = ["A01", "A02"]
 api = ["API8"]
@@ -37,9 +37,9 @@ wstg = ["WSTG-ATHZ-02", "WSTG-CONF-11"]
 cwe = [436, 444, 178, 22, 863]
 
 [[area]]
-id = "MFB-EXPOSE"
+id = "MFS-EXPOSE"
 title = "Data the Server Sends to the Client"
-page = "boundaries/server-to-client-data.md"
+page = "risk-areas/server-to-client-data.md"
 principle = "Everything the server renders is published."
 top10 = ["A01", "A02"]
 api = ["API3"]
@@ -50,9 +50,9 @@ wstg = ["WSTG-ERRH-01"]
 cwe = [200, 201, 209, 497, 522]
 
 [[area]]
-id = "MFB-SINK"
+id = "MFS-SINK"
 title = "What the Framework Writes and Runs in the Browser"
-page = "boundaries/framework-output-sinks.md"
+page = "risk-areas/framework-output-sinks.md"
 principle = "A framework API that writes markup is an output sink, and its escaping is part of your attack surface."
 top10 = ["A05"]
 api = []
@@ -63,9 +63,9 @@ wstg = ["WSTG-INJT-01", "WSTG-INJT-02", "WSTG-CLNT-01", "WSTG-CLNT-04", "WSTG-CL
 cwe = [79, 94, 116, 601, 1336]
 
 [[area]]
-id = "MFB-SHARED"
+id = "MFS-SHARED"
 title = "State Shared Across Requests"
-page = "boundaries/shared-request-state.md"
+page = "risk-areas/shared-request-state.md"
 principle = "Anything that outlives a request can carry one user's data to another."
 top10 = ["A02", "A06"]
 api = ["API8"]
@@ -76,9 +76,9 @@ wstg = ["WSTG-CONF-14"]
 cwe = [524, 525, 362, 488, 1321]
 
 [[area]]
-id = "MFB-DEST"
+id = "MFS-DEST"
 title = "Destinations the Server Builds from a Request"
-page = "boundaries/server-built-destinations.md"
+page = "risk-areas/server-built-destinations.md"
 principle = "Where the server connects, and where it sends the browser, is never taken from the request."
 top10 = ["A01"]
 api = ["API7"]
@@ -89,9 +89,9 @@ wstg = ["WSTG-INJT-16", "WSTG-INJT-18", "WSTG-CLNT-04"]
 cwe = [918, 601, 441]
 
 [[area]]
-id = "MFB-TOOLCHAIN"
+id = "MFS-TOOLCHAIN"
 title = "Development, Build, and the Framework's Own Lifecycle"
-page = "boundaries/toolchain-and-lifecycle.md"
+page = "risk-areas/toolchain-and-lifecycle.md"
 principle = "The machinery that builds and serves the application during development is part of its attack surface, and so is the framework's release history."
 top10 = ["A02", "A03", "A08"]
 api = []

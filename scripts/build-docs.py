@@ -2,19 +2,19 @@
 """Validate the guide's structured data and regenerate the documents built from it.
 
 Sources (see data/README.md):
-  data/areas.toml        boundary areas and their crosswalk to other OWASP guidance
+  data/areas.toml        risk areas and their mapping to other OWASP guidance
   data/evidence.toml     ledger assigning every cited advisory to an area
   data/checklist/*.toml  verification checklist items, one file per area
 
 Generated:
   checklist.md           the verification checklist
-  crosswalk.md           areas against the Top 10 lists, ASVS, WSTG, CWE, and evidence counts
-  boundaries/*.md        the "Related guidance" section between its marker comments
+  mapping.md           areas against the Top 10 lists, ASVS, WSTG, CWE, and evidence counts
+  risk-areas/*.md        the "Related guidance" section between its marker comments
 
 Checks, all of which fail the run:
   - every advisory linked in any document is in the ledger, and every ledger entry is linked;
   - one advisory is always linked to one URL;
-  - area, crosswalk, and checklist identifiers are well formed and refer to things that exist;
+  - area, mapping, and checklist identifiers are well formed and refer to things that exist;
   - checklist evidence is assigned, in the ledger, to the item's area.
 
 Usage:
@@ -38,8 +38,8 @@ import tomllib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CHECKLIST = ROOT / "checklist.md"
-CROSSWALK = ROOT / "crosswalk.md"
-GENERATED = {CHECKLIST, CROSSWALK}
+MAPPING = ROOT / "mapping.md"
+GENERATED = {CHECKLIST, MAPPING}
 
 RELATED_START = "<!-- related:start -->"
 RELATED_END = "<!-- related:end -->"
@@ -92,15 +92,38 @@ CLIENTSIDE = {
     9: "Not Using Standard Browser Security Controls",
     10: "Including Proprietary Information on the Client-Side",
 }
+CLIENTSIDE_URL = "https://owasp.org/www-project-top-10-client-side-security-risks/"
+# id: (name, page slug on owasp.org/www-project-top-10-ci-cd-security-risks/)
 CICD = {
-    "CICD-SEC-01": "Insufficient Flow Control Mechanisms",
-    "CICD-SEC-02": "Inadequate Identity and Access Management",
-    "CICD-SEC-03": "Dependency Chain Abuse", "CICD-SEC-04": "Poisoned Pipeline Execution",
-    "CICD-SEC-05": "Insufficient PBAC", "CICD-SEC-06": "Insufficient Credential Hygiene",
-    "CICD-SEC-07": "Insecure System Configuration",
-    "CICD-SEC-08": "Ungoverned Usage of 3rd Party Services",
-    "CICD-SEC-09": "Improper Artifact Integrity Validation",
-    "CICD-SEC-10": "Insufficient Logging and Visibility",
+    "CICD-SEC-01": ("Insufficient Flow Control Mechanisms", "CICD-SEC-01-Insufficient-Flow-Control-Mechanisms"),
+    "CICD-SEC-02": ("Inadequate Identity and Access Management", "CICD-SEC-02-Inadequate-Identity-And-Access-Management"),
+    "CICD-SEC-03": ("Dependency Chain Abuse", "CICD-SEC-03-Dependency-Chain-Abuse"),
+    "CICD-SEC-04": ("Poisoned Pipeline Execution", "CICD-SEC-04-Poisoned-Pipeline-Execution"),
+    "CICD-SEC-05": ("Insufficient PBAC", "CICD-SEC-05-Insufficient-PBAC"),
+    "CICD-SEC-06": ("Insufficient Credential Hygiene", "CICD-SEC-06-Insufficient-Credential-Hygiene"),
+    "CICD-SEC-07": ("Insecure System Configuration", "CICD-SEC-07-Insecure-System-Configuration"),
+    "CICD-SEC-08": ("Ungoverned Usage of 3rd Party Services", "CICD-SEC-08-Ungoverned-Usage-of-3rd-Party-Services"),
+    "CICD-SEC-09": ("Improper Artifact Integrity Validation", "CICD-SEC-09-Improper-Artifact-Integrity-Validation"),
+    "CICD-SEC-10": ("Insufficient Logging and Visibility", "CICD-SEC-10-Insufficient-Logging-And-Visibility"),
+}
+# WSTG test ids used by this guide: (name, file in github.com/OWASP/wstg master/document/).
+# Add an entry, checked against the file's own identifier, before citing a new test.
+WSTG = {
+    "WSTG-ATHZ-02": ("Testing for Bypassing Authorization Schema", "09-Authorization/02-Bypassing_Authorization_Schema.md"),
+    "WSTG-ATHZ-03": ("Testing for Privilege Escalation", "09-Authorization/03-Privilege_Escalation.md"),
+    "WSTG-ATHZ-04": ("Testing for Insecure Direct Object References", "09-Authorization/04-Insecure_Direct_Object_References.md"),
+    "WSTG-CLNT-01": ("Testing for DOM-Based Cross Site Scripting", "15-Client-side/01-DOM-based_Cross_Site_Scripting.md"),
+    "WSTG-CLNT-04": ("Testing for Client-side URL Redirect", "15-Client-side/04-Client-side_URL_Redirect.md"),
+    "WSTG-CLNT-15": ("Testing for DOM Clobbering", "15-Client-side/15-DOM_Clobbering.md"),
+    "WSTG-CONF-02": ("Test Application Platform Configuration", "06-Configuration_and_Deployment_Management/02-Application_Platform_Configuration.md"),
+    "WSTG-CONF-11": ("Test for Path Confusion", "06-Configuration_and_Deployment_Management/11-Path_Confusion.md"),
+    "WSTG-CONF-14": ("Test for Web Cache Poisoning", "06-Configuration_and_Deployment_Management/14-Web_Cache_Poisoning.md"),
+    "WSTG-ERRH-01": ("Testing for Improper Error Handling", "12-Error_Handling/01-Improper_Error_Handling.md"),
+    "WSTG-INJT-01": ("Testing for Reflected Cross Site Scripting", "11-Injection/01-Reflected_Cross_Site_Scripting.md"),
+    "WSTG-INJT-02": ("Testing for Stored Cross Site Scripting", "11-Injection/02-Stored_Cross_Site_Scripting.md"),
+    "WSTG-INJT-16": ("Testing for Host Header Injection", "11-Injection/16-Host_Header_Injection.md"),
+    "WSTG-INJT-18": ("Testing for Server-Side Request Forgery", "11-Injection/18-Server-Side_Request_Forgery.md"),
+    "WSTG-SESS-05": ("Testing for Cross Site Request Forgery", "10-Session_Management/05-Cross_Site_Request_Forgery.md"),
 }
 ASVS_VERSION = "5.0.0"
 ASVS_TAG = "v5.0.0_release"
@@ -116,16 +139,15 @@ ASVS_CHAPTERS = {
     16: "0x25-V16-Security-Logging-and-Error-Handling", 17: "0x26-V17-WebRTC",
 }
 
-AREA_ID = re.compile(r"^MFB-[A-Z]+$")
-ITEM_ID = re.compile(r"^(MFB-[A-Z]+)-(\d{2})$")
+AREA_ID = re.compile(r"^MFS-[A-Z]+$")
+ITEM_ID = re.compile(r"^(MFS-[A-Z]+)-(\d{2})$")
 ASVS_ID = re.compile(r"^(\d{1,2})\.\d{1,2}\.\d{1,2}$")
-WSTG_ID = re.compile(r"^WSTG-[A-Z]{4}-\d{2}$")
 OWASP_ID = re.compile(r"^(API\d{1,2}):2023$")
 ADVISORY_ID = re.compile(r"^(CVE-\d{4}-\d{4,7}|GHSA(-[23456789cfghjmpqrvwx]{4}){3})$")
 
 
 def documents() -> list[pathlib.Path]:
-    files = sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("boundaries/*.md"))
+    files = sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("risk-areas/*.md"))
     return [f for f in files if f not in GENERATED]
 
 
@@ -169,7 +191,7 @@ def load() -> tuple[dict, list[str]]:
             if key not in area:
                 errors.append(f"{where}: missing {key}")
         if not AREA_ID.match(str(area.get("id"))):
-            errors.append(f"{where}: id must look like MFB-NAME")
+            errors.append(f"{where}: id must look like MFS-NAME")
         if not (ROOT / area.get("page", "")).is_file():
             errors.append(f"{where}: page {area.get('page')!r} does not exist")
         else:
@@ -192,8 +214,8 @@ def load() -> tuple[dict, list[str]]:
                 errors.append(f"{where}: unknown CI/CD Security Risks id {value!r}")
         validate_asvs(where, area.get("asvs", []), errors)
         for value in area.get("wstg", []):
-            if not WSTG_ID.match(value):
-                errors.append(f"{where}: WSTG {value!r} is malformed")
+            if value not in WSTG:
+                errors.append(f"{where}: WSTG {value!r} is not in the WSTG table in scripts/build-docs.py")
     if len(set(area_ids)) != len(area_ids):
         errors.append("data/areas.toml: duplicate area id")
 
@@ -246,8 +268,8 @@ def load() -> tuple[dict, list[str]]:
                     errors.append(f"{item['id']}: detectability {value!r} is not one of {sorted(DETECTABILITY)}")
             validate_asvs(item["id"], item["asvs"], errors)
             for value in item["wstg"]:
-                if not WSTG_ID.match(value):
-                    errors.append(f"{item['id']}: WSTG {value!r} is malformed")
+                if value not in WSTG:
+                    errors.append(f"{item['id']}: WSTG {value!r} is not in the WSTG table in scripts/build-docs.py")
             for value in item["owasp"]:
                 m = OWASP_ID.match(value)
                 if not m or m.group(1) not in API:
@@ -276,19 +298,47 @@ def asvs_link(requirement: str) -> str:
     return f"[{requirement}]({url})"
 
 
-def top10_link(code: str) -> str:
+def link(label: str, url: str, title: str = "") -> str:
+    """A Markdown link; `title` shows as a tooltip, so short labels stay readable."""
+    return f'[{label}]({url} "{title}")' if title else f"[{label}]({url})"
+
+
+def top10_link(code: str, short: bool = False) -> str:
     name = TOP10[code]
-    slug = f"{code}_2025-{name.replace(' ', '_')}"
-    return f"[{code} {name}](https://top10.owasp.org/2025/{slug}/)"
+    url = f"https://top10.owasp.org/2025/{code}_2025-{name.replace(' ', '_')}/"
+    return link(code, url, name) if short else link(f"{code} {name}", url)
 
 
-def api_link(code: str) -> str:
+def api_link(code: str, short: bool = False) -> str:
     name, slug = API[code]
-    return f"[{code} {name}](https://owasp.org/API-Security/editions/2023/en/{slug}/)"
+    url = f"https://owasp.org/API-Security/editions/2023/en/{slug}/"
+    return link(f"{code}:2023", url, name) if short else link(f"{code}:2023 {name}", url)
+
+
+def clientside_link(number: int, short: bool = False) -> str:
+    # The candidate list is one page without per-risk anchors.
+    name = CLIENTSIDE[number]
+    return link(f"C{number}", CLIENTSIDE_URL, name) if short else link(f"C{number} {name}", CLIENTSIDE_URL)
+
+
+def cicd_link(code: str, short: bool = False) -> str:
+    name, slug = CICD[code]
+    url = f"https://owasp.org/www-project-top-10-ci-cd-security-risks/{slug}"
+    return link(code, url, name) if short else link(f"{code} {name}", url)
+
+
+def wstg_link(code: str, short: bool = True) -> str:
+    name, path = WSTG[code]
+    url = f"https://github.com/OWASP/wstg/blob/master/document/{path}"
+    return link(code, url, name) if short else link(f"{code} {name}", url)
 
 
 def cwe_link(number: int) -> str:
     return f"[CWE-{number}](https://cwe.mitre.org/data/definitions/{number}.html)"
+
+
+def joined(values, render) -> str:
+    return ", ".join(render(v) for v in values) or "—"
 
 
 def flat(text: str) -> str:
@@ -323,7 +373,7 @@ def related_section(area: dict, stats: dict) -> str:
         RELATED_START,
         "## Related guidance",
         "",
-        "Generated from [`data/areas.toml`](../data/areas.toml); the [crosswalk](../crosswalk.md) shows all areas together.",
+        "Generated from [`data/areas.toml`](../data/areas.toml); the [OWASP mapping](../mapping.md) shows all areas together.",
         "",
     ]
     if area["top10"]:
@@ -331,15 +381,14 @@ def related_section(area: dict, stats: dict) -> str:
     if area["api"]:
         lines.append("- **OWASP API Security Top 10:2023:** " + ", ".join(api_link(c) for c in area["api"]))
     if area["clientside"]:
-        lines.append("- **[OWASP Client-Side Security Risks](https://owasp.org/www-project-top-10-client-side-security-risks/) (candidate list):** "
-                     + ", ".join(f"{n}. {CLIENTSIDE[n]}" for n in area["clientside"]))
+        lines.append("- **OWASP Client-Side Security Risks (candidate list):** "
+                     + ", ".join(clientside_link(n) for n in area["clientside"]))
     if area["cicd"]:
-        lines.append("- **[OWASP Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/):** "
-                     + ", ".join(f"{c} {CICD[c]}" for c in area["cicd"]))
+        lines.append("- **OWASP Top 10 CI/CD Security Risks:** " + ", ".join(cicd_link(c) for c in area["cicd"]))
     if area["asvs"]:
         lines.append(f"- **ASVS {ASVS_VERSION}:** " + ", ".join(asvs_link(r) for r in area["asvs"]))
     if area["wstg"]:
-        lines.append("- **[WSTG](https://owasp.org/www-project-web-security-testing-guide/):** " + ", ".join(area["wstg"]))
+        lines.append("- **OWASP WSTG:** " + ", ".join(wstg_link(c, short=False) for c in area["wstg"]))
     if area["cwe"]:
         lines.append("- **CWE:** " + ", ".join(cwe_link(n) for n in area["cwe"]))
     evidence = (f"- **Evidence base:** {len(s['primary'])} advisories assigned to this area in the "
@@ -399,7 +448,7 @@ def render_checklist(model: dict) -> str:
                   "| ID | Check | Detectability | ASVS |", "|---|---|---|---|"]
         for item in items:
             lines.append(f"| [{item['id']}](#{item['id'].lower()}) | {item['title']} | "
-                         f"{', '.join(item['detectability'])} | {', '.join(item['asvs']) or '—'} |")
+                         f"{', '.join(item['detectability'])} | {joined(item['asvs'], asvs_link)} |")
         lines.append("")
         for item in items:
             lines += [f"### {item['id']}", "", f"**{item['title']}**", "", flat(item["verify"]), "",
@@ -409,9 +458,9 @@ def render_checklist(model: dict) -> str:
             if item["asvs"]:
                 lines.append(f"- **ASVS {ASVS_VERSION}:** {', '.join(asvs_link(r) for r in item['asvs'])}")
             if item["wstg"]:
-                lines.append(f"- **WSTG:** {', '.join(item['wstg'])}")
+                lines.append("- **WSTG:** " + ", ".join(wstg_link(c, short=False) for c in item["wstg"]))
             if item["owasp"]:
-                lines.append(f"- **API Security Top 10:** {', '.join(item['owasp'])}")
+                lines.append("- **API Security Top 10:** " + ", ".join(api_link(v.split(":")[0]) for v in item["owasp"]))
             if item["cwe"]:
                 lines.append("- **CWE:** " + ", ".join(cwe_link(n) for n in item["cwe"]))
             if item["evidence"]:
@@ -422,18 +471,23 @@ def render_checklist(model: dict) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render_crosswalk(model: dict, stats: dict) -> str:
+def render_mapping(model: dict, stats: dict) -> str:
     areas = model["areas"]
     lines = [
         "<!-- Generated by scripts/build-docs.py from data/areas.toml and data/evidence.toml. Do not edit by hand. -->",
         "",
-        "# Crosswalk",
+        "# Mapping to OWASP Guidance",
         "",
-        "The boundary areas in this guide and the weakness classes in other OWASP lists are two different axes. "
-        "A finding has a weakness class — access control, injection, SSRF — and a place in a metaframework "
-        "application where it hides. The other lists name the first; this guide names the second. The tables below "
-        "show where the two meet, so a reader can move between them. Topics this guide deliberately leaves to other "
-        "projects are listed in [Covered elsewhere](covered-elsewhere.md).",
+        "This page links each risk area in this guide to the related entries in other OWASP projects — the Top 10, "
+        "the API Security Top 10, Client-Side Security Risks, the CI/CD Security Risks, ASVS, and the Web Security "
+        "Testing Guide — and to CWE. Standards bodies often call such a table a *crosswalk*.",
+        "",
+        "The two sides are not competing lists. The other projects classify vulnerabilities by **what kind** they "
+        "are — access control, injection, SSRF. This guide classifies them by **where** they hide in a metaframework "
+        "application. A single finding has both, so the tables let a reader start from either side: from a risk area "
+        "to the requirements and tests that apply to it, or from a familiar OWASP category to the places in a "
+        "metaframework application where it tends to occur. Topics this guide deliberately leaves to other projects "
+        "are listed in [Covered elsewhere](covered-elsewhere.md).",
         "",
         "## Areas against other OWASP lists",
         "",
@@ -442,8 +496,10 @@ def render_crosswalk(model: dict, stats: dict) -> str:
     ]
     for a in areas:
         lines.append(
-            f"| [{a['id']}]({a['page']}) | {', '.join(a['top10']) or '—'} | {', '.join(a['api']) or '—'} | "
-            f"{', '.join(str(n) for n in a['clientside']) or '—'} | {', '.join(a['cicd']) or '—'} |"
+            f"| [{a['id']}]({a['page']}) | {joined(a['top10'], lambda c: top10_link(c, True))} | "
+            f"{joined(a['api'], lambda c: api_link(c, True))} | "
+            f"{joined(a['clientside'], lambda n: clientside_link(n, True))} | "
+            f"{joined(a['cicd'], lambda c: cicd_link(c, True))} |"
         )
     lines += ["", "Read across a row to find the lists an area narrows; down a column to find which areas hold a "
               "list's risks in a metaframework application.", ""]
@@ -453,19 +509,19 @@ def render_crosswalk(model: dict, stats: dict) -> str:
     lines += [f"- {top10_link(c)}" for c in used] + ["", "**OWASP API Security Top 10:2023**", ""]
     used = sorted({c for a in areas for c in a["api"]}, key=lambda c: int(c[3:]))
     lines += [f"- {api_link(c)}" for c in used]
-    lines += ["", "**[OWASP Client-Side Security Risks](https://owasp.org/www-project-top-10-client-side-security-risks/)** "
-              "(the project's published candidate list)", ""]
+    lines += ["", f"**[OWASP Client-Side Security Risks]({CLIENTSIDE_URL})** — the project's published candidate "
+              "list, numbered here C1–C10. It is a single page, so these links lead to the list itself.", ""]
     used = sorted({c for a in areas for c in a["clientside"]})
-    lines += [f"- {n}. {CLIENTSIDE[n]}" for n in used]
-    lines += ["", "**[OWASP Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/)**", ""]
+    lines += [f"- {clientside_link(n)}" for n in used]
+    lines += ["", "**OWASP Top 10 CI/CD Security Risks**", ""]
     used = sorted({c for a in areas for c in a["cicd"]})
-    lines += [f"- {c} {CICD[c]}" for c in used]
+    lines += [f"- {cicd_link(c)}" for c in used]
 
     lines += ["", f"## Areas against ASVS {ASVS_VERSION}, WSTG, and CWE", "",
               "| Area | ASVS requirements | WSTG tests | CWE |", "|---|---|---|---|"]
     for a in areas:
         lines.append(f"| [{a['id']}]({a['page']}) | {', '.join(asvs_link(r) for r in a['asvs'])} | "
-                     f"{', '.join(a['wstg']) or '—'} | {', '.join(f'CWE-{n}' for n in a['cwe'])} |")
+                     f"{joined(a['wstg'], wstg_link)} | {joined(a['cwe'], cwe_link)} |")
     lines += ["", "Item-level mappings are in the [verification checklist](checklist.md).", ""]
 
     lines += ["## Evidence by area", "",
@@ -509,7 +565,7 @@ def main() -> int:
         return 0
 
     stats = evidence_stats(model)
-    outputs = {CHECKLIST: render_checklist(model), CROSSWALK: render_crosswalk(model, stats)}
+    outputs = {CHECKLIST: render_checklist(model), MAPPING: render_mapping(model, stats)}
     outputs.update(render_pages(model, stats))
 
     stale = [p for p, text in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != text]

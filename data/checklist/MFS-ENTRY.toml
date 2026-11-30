@@ -1,11 +1,11 @@
-# Verification checklist source for one boundary area.
+# Verification checklist source for one risk area.
 # Edit this file, then run `python3 scripts/build-docs.py` to regenerate checklist.md.
 # Field reference: data/README.md
 
-area = "MFB-ENTRY"
+area = "MFS-ENTRY"
 
 [[item]]
-id = "MFB-ENTRY-01"
+id = "MFS-ENTRY-01"
 title = "Every server entry point authorizes on its own"
 verify = """
 Each server function or action, route handler, loader, API endpoint, server island, and page data function \
@@ -25,7 +25,7 @@ owasp = ["API5:2023"]
 evidence = ["CVE-2026-46342", "GHSA-97vv-h72q-2gvr", "CVE-2026-94485"]
 
 [[item]]
-id = "MFB-ENTRY-02"
+id = "MFS-ENTRY-02"
 title = "Object, tenant, and property access is checked, not just authentication"
 verify = """
 Server functions and loaders that take an identifier check that the current principal may access that object and \
@@ -44,7 +44,7 @@ owasp = ["API1:2023", "API3:2023"]
 evidence = []
 
 [[item]]
-id = "MFB-ENTRY-03"
+id = "MFS-ENTRY-03"
 title = "Request input is bound through explicit field allowlists"
 verify = """
 Form data, action arguments, and JSON bodies pass through a schema that lists allowed fields before reaching \
@@ -63,7 +63,7 @@ owasp = ["API3:2023"]
 evidence = []
 
 [[item]]
-id = "MFB-ENTRY-04"
+id = "MFS-ENTRY-04"
 title = "Only intentionally exposed server functions are invocable"
 verify = """
 The set of server functions reachable over HTTP matches the set the application meant to expose. A client \
@@ -84,7 +84,7 @@ owasp = ["API5:2023"]
 evidence = ["CVE-2026-27971", "GHSA-9m65-766c-r333", "CVE-2026-128119", "CVE-2026-71320", "CVE-2026-42211"]
 
 [[item]]
-id = "MFB-ENTRY-05"
+id = "MFS-ENTRY-05"
 title = "State-changing server functions reject cross-site requests"
 verify = """
 Every server function, action, and form handler that changes state rejects requests from other origins, using \
@@ -104,7 +104,7 @@ owasp = []
 evidence = ["CVE-2026-49455", "CVE-2026-39371", "CVE-2026-42190", "GHSA-rvcp-xmfw-449r", "CVE-2026-25151", "GHSA-x842-j9mj-fffq"]
 
 [[item]]
-id = "MFB-ENTRY-06"
+id = "MFS-ENTRY-06"
 title = "Every transport has its own size, depth, and cost limits"
 verify = """
 Each body-accepting transport — server functions, actions, islands, data and resume endpoints, form parsing — \
@@ -124,7 +124,7 @@ owasp = ["API4:2023"]
 evidence = ["CVE-2026-29772", "CVE-2026-27729", "CVE-2026-40073", "GHSA-39vp-6542-fw43", "CVE-2026-22803", "CVE-2026-71321"]
 
 [[item]]
-id = "MFB-ENTRY-07"
+id = "MFS-ENTRY-07"
 title = "A malformed request fails the request, not the process"
 verify = """
 Malformed, truncated, or abandoned requests to every transport return an error without terminating the server \
@@ -144,7 +144,7 @@ owasp = ["API4:2023"]
 evidence = ["CVE-2026-84994", "GHSA-qv38-p6hv-9756", "GHSA-6wg2-9868-jhrw"]
 
 [[item]]
-id = "MFB-ENTRY-08"
+id = "MFS-ENTRY-08"
 title = "The endpoint inventory comes from build output, not source"
 verify = """
 The inventory of reachable server functions, routes, and handlers is generated from build manifests, framework \
@@ -164,7 +164,7 @@ owasp = ["API9:2023"]
 evidence = ["CVE-2026-64643", "CVE-2026-71314", "GHSA-q7p4-cm8g-969j", "CVE-2026-102650"]
 
 [[item]]
-id = "MFB-ENTRY-09"
+id = "MFS-ENTRY-09"
 title = "Security controls are active in the pipeline that actually ships"
 verify = """
 Origin checks, authentication middleware, and other request-level controls are confirmed to run in the assembled \
@@ -183,7 +183,7 @@ owasp = []
 evidence = ["GHSA-8mv7-9c27-98vc"]
 
 [[item]]
-id = "MFB-ENTRY-10"
+id = "MFS-ENTRY-10"
 title = "Negative authorization tests cover every sensitive operation"
 verify = """
 Automated tests call each sensitive server function, action, loader, and endpoint as an unauthenticated user, a \

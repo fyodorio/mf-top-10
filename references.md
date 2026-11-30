@@ -17,7 +17,7 @@ The two rules are independent, so an entry can carry a CVE identifier while stil
 
 A third case is a single weakness carrying two advisory records. Quasar’s `extend()` prototype pollution was reported independently by two researchers and published as [GHSA-3r53-75j5-3g7j](https://github.com/advisories/GHSA-3r53-75j5-3g7j) and [GHSA-qgrf-j65m-5hh8](https://github.com/quasarframework/quasar/security/advisories/GHSA-qgrf-j65m-5hh8) — the same function, the same vulnerable range (`<= 2.21.4`), the same fix (`2.22.0`), and two different reporter-assigned severities (`medium` and `high`). Cite the record that reached the Advisory Database and note the duplicate; do not list both as separate evidence, and do not read the differing severities as a revision, because neither superseded the other.
 
-This catalog does not rank evidence by observed exploitation, and no entry should be read as “exploited” or “not exploited” from its identifier. Where that question matters, consult the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and [EPSS](https://www.first.org/epss/), which are maintained for exactly that purpose and change over time. As of 2026-11-23, against KEV catalog version 2026.11.20, two advisories cited in this document appear in the catalog, both discussed under `MFB-TOOLCHAIN`: `CVE-2025-55182`, added 2025-12-05, and `CVE-2026-45321`, added 2026-05-27. Both are recorded with known ransomware-campaign use.
+This catalog does not rank evidence by observed exploitation, and no entry should be read as “exploited” or “not exploited” from its identifier. Where that question matters, consult the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and [EPSS](https://www.first.org/epss/), which are maintained for exactly that purpose and change over time. As of 2026-11-23, against KEV catalog version 2026.11.20, two advisories cited in this document appear in the catalog, both discussed under `MFS-TOOLCHAIN`: `CVE-2025-55182`, added 2025-12-05, and `CVE-2026-45321`, added 2026-05-27. Both are recorded with known ransomware-campaign use.
 
 ## Vendor coordinated release roundups
 
@@ -33,7 +33,7 @@ This catalog does not rank evidence by observed exploitation, and no entry shoul
 - [Nuxt security advisories, October 2026](https://github.com/nuxt/nuxt/security/advisories) — ten advisories published in two batches, on 2026-10-16 and 2026-10-27, against `nuxt`, `@nuxt/nitro-server`, and `@nuxt/vite-builder`, reviewed 2026-10-28. Unlike July’s, these had no accompanying blog post. Five of the ten affect Nuxt 3 and are fixed only in Nuxt 4.
 - [Qwik security advisories, October 2026](https://github.com/QwikDev/qwik/security/advisories) — twenty advisories published between 2026-10-02 and 2026-10-28 against `@builder.io/qwik-city` and `@builder.io/qwik` for Qwik 1, and `@qwik.dev/core` and `@qwik.dev/router` for Qwik 2, reviewed 2026-10-28. Several overlap, and are cited together below. Three are not cited: [GHSA-hgrw-m6vc-wrwr](https://github.com/QwikDev/qwik/security/advisories/GHSA-hgrw-m6vc-wrwr) states that no cross-user disclosure was demonstrated, [GHSA-gv27-f6wr-7fjq](https://github.com/QwikDev/qwik/security/advisories/GHSA-gv27-f6wr-7fjq) concerns the Qwik Insights telemetry service rather than an application’s request surface, and [GHSA-p68v-v8xr-x5fc](https://github.com/QwikDev/qwik/security/advisories/GHSA-p68v-v8xr-x5fc) concerns debugging-UI spoofing in the DevTools browser extension.
 - [Quasar security advisories, July 2026](https://github.com/quasarframework/quasar/security/advisories) — eleven advisories published between 2026-07-21 and 2026-07-29 against the `quasar` UI package, `@quasar/app-vite`, and Icon Genie, reviewed 2026-08-04. Only `GHSA-3r53-75j5-3g7j` had reached the GitHub Advisory Database at review time; by the 2026-10-07 review all cited records but `GHSA-qgrf-j65m-5hh8` and `GHSA-f8wh-5425-35vx` had, with CVE identifiers, and their citations were updated.
-- [Next.js security release program](https://nextjs.org/blog/next-security-release-program) — preannounced security releases against Active and Maintenance LTS lines; relevant to patch-management planning under `MFB-TOOLCHAIN`.
+- [Next.js security release program](https://nextjs.org/blog/next-security-release-program) — preannounced security releases against Active and Maintenance LTS lines; relevant to patch-management planning under `MFS-TOOLCHAIN`.
 
 Astro is the exception to the roundup pattern: it publishes advisories continuously rather than in coordinated posts. Its [repository advisory list](https://github.com/withastro/astro/security/advisories) held forty records as of 2026-08-04, roughly thirty of them published within the preceding twelve months and spread across the `astro` package and the `@astrojs/node`, `@astrojs/vercel`, `@astrojs/cloudflare`, and `@astrojs/netlify` adapters. Reviewing it therefore needs a date range rather than a post.
 
@@ -49,7 +49,7 @@ Hono is cited only where a metaframework composes it. By definition, it is a ser
 
 - [OWASP Application Security Verification Standard 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0) — the requirement set the [verification checklist](checklist.md) narrows
 - [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) — test identifiers cited by checklist items
-- [OWASP Top 10:2025](https://top10.owasp.org/2025/) — the list each area is mapped against in the [crosswalk](crosswalk.md)
+- [OWASP Top 10:2025](https://top10.owasp.org/2025/) — the list each area is mapped against in the [OWASP mapping](mapping.md)
 - [OWASP Top 10:2021 Introduction and methodology](https://owasp.org/Top10/2021/A00_2021_Introduction/)
 - [OWASP Risk Rating Methodology](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology)
 - [OWASP Top 10:2025 — Establishing a Modern Application Security Program](https://owasp.org/Top10/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program/)
@@ -61,7 +61,7 @@ Hono is cited only where a metaframework composes it. By definition, it is a ser
 - [OWASP Project Policy](https://policy.owasp.org/operational/projects)
 - [OWASP Project Procedures](https://github.com/OWASP/www-staff/blob/main/procedures/project_processes.md) — OWASP stopped publishing the staff procedures site on 2026-10-28 and redirects its pages to the projects index; the source is retained in the repository for history and may no longer reflect current practice.
 
-## Request surface (MFB-ENTRY)
+## Request surface (MFS-ENTRY)
 
 - [CVE-2026-46342: Nuxt island shared-cache poisoning and island authorization note](https://github.com/advisories/GHSA-g8wj-3cr3-6w7v)
 - [CVE-2026-27971: Qwik unauthenticated remote code execution through `server$` deserialization](https://github.com/advisories/GHSA-p9x5-jp3h-96mm) — attacker-controlled QRL objects reconstructed from an `application/qwik-json` request resolve an arbitrary module path and symbol.
@@ -115,7 +115,7 @@ Four frameworks with independent implementations published advisories in which a
 
 Further instances of a framework-owned wire format failing as a parsing boundary, in November 2026: [GHSA-mvm8-x28h-fw3q](https://github.com/QwikDev/qwik/security/advisories/GHSA-mvm8-x28h-fw3q) (Qwik 1 qwik-json, event-loop blocking), [CVE-2026-128120](https://github.com/advisories/GHSA-3r8g-jcqq-3p5j) (SvelteKit remote-function form data, event-loop blocking), and [GHSA-qhgm-jj2j-75wj](https://github.com/remix-run/react-router/security/advisories/GHSA-qhgm-jj2j-75wj) (React Router Framework-mode data deserialization, prototype pollution; the record requires attacker influence over the serialized data and does not say whether a request carries it).
 
-## Layer disagreement (MFB-VARIANT)
+## Layer disagreement (MFS-VARIANT)
 
 - [CVE-2025-29927: Next.js middleware authorization bypass](https://github.com/advisories/GHSA-f82v-jwr5-mffw)
 - [CVE-2026-44575: Next.js App Router segment-prefetch middleware bypass](https://github.com/advisories/GHSA-267c-6grr-h53f)
@@ -128,7 +128,7 @@ Further instances of a framework-owned wire format failing as a parsing boundary
 - [CVE-2026-64642: Next.js middleware/proxy bypass with Turbopack and a single locale](https://github.com/advisories/GHSA-6gpp-xcg3-4w24)
 - [CVE-2025-64765: Astro `url.pathname` middleware authorization bypass through URL-encoded path segments](https://github.com/advisories/GHSA-ggxq-hp9w-j794), [CVE-2025-66202](https://github.com/advisories/GHSA-whqg-ppgf-wp8c) — a double-encoding bypass of that fix — and [CVE-2026-59731](https://github.com/advisories/GHSA-vj59-8hwv-xxmv) — a decode-iteration limit combined with a rewrite path-canonicalization mismatch. Three records and one root cause over roughly eight months.
 - [CVE-2026-33768: Astro unauthenticated path override through `x-astro-path` in the `@astrojs/vercel` ISR function](https://github.com/advisories/GHSA-mr6q-rp88-fx84) — an authorization-relevant input introduced by the deployment adapter rather than by the application.
-- [CVE-2026-84376: Astro middleware authorization bypass through `base` stripping without a path-segment boundary](https://github.com/advisories/GHSA-376h-93r7-7g6f) — with `base: "/app"`, a request to `/appX/admin` was routed to `/admin` while middleware still saw `/appX/admin`. The same missing boundary check as the Analog `apiPrefix` SSRF under `MFB-DEST`.
+- [CVE-2026-84376: Astro middleware authorization bypass through `base` stripping without a path-segment boundary](https://github.com/advisories/GHSA-376h-93r7-7g6f) — with `base: "/app"`, a request to `/appX/admin` was routed to `/admin` while middleware still saw `/appX/admin`. The same missing boundary check as the Analog `apiPrefix` SSRF under `MFS-DEST`.
 - [GHSA-9824-6p99-rwwm: Qwik Router `q-loader` requests skip blocking guard loaders that sort after the requested export](https://github.com/QwikDev/qwik/security/advisories/GHSA-9824-6p99-rwwm) — export order differs between development and production builds, so the bypass may not reproduce in development. Like `CVE-2026-64642`, the build decides whether an authorization rule applies.
 - [GHSA-rhhp-7488-3qwf: `nitropack` 2 `proxy` route rule scope check validates a canonicalized path and forwards the raw one](https://github.com/nitrojs/nitro/security/advisories/GHSA-rhhp-7488-3qwf) — `/api//..%2fadmin` passes the scope check and reaches the upstream outside the configured target prefix. An incomplete fix for an earlier proxy scope advisory; see the scope note above for why Nitro is cited.
 - [zhero: Next.js and the corrupt middleware](https://zhero-web-sec.github.io/research-and-things/nextjs-and-the-corrupt-middleware)
@@ -137,10 +137,10 @@ Further instances of a framework-owned wire format failing as a parsing boundary
 - Nuxt route rules again matched against a different representation of the path from the one the page router resolves, extending the series above: [CVE-2026-128077](https://github.com/advisories/GHSA-r99w-jh2x-3mg9) (since `4.6.0` a path beginning `//x/` renders the page at the remainder, past `server/middleware`, `redirect`, and `headers` rules) and [CVE-2026-128071](https://github.com/advisories/GHSA-f3x9-2chm-73c8) (`%2F` on a catch-all route skips server rules and `appMiddleware`). Both are incomplete fixes, for `CVE-2026-119200` and `CVE-2026-114131` respectively — seven records and one root cause between 2026-06-16 and 2026-11-02.
 - [CVE-2026-119348: self-hosted Next.js forwarding a fetched upstream response unchanged can emit framing that does not match the body](https://github.com/advisories/GHSA-pc58-hwjq-p385) — behind an HTTP/1.1 reverse proxy that queues pipelined responses, a crafted upstream desynchronizes responses between clients. The two layers that disagree are the framework and the proxy, about where a response ends.
 - [GHSA-7g9h-pv6m-p3mw: Qwik City static middleware path traversal through the query string](https://github.com/QwikDev/qwik/security/advisories/GHSA-7g9h-pv6m-p3mw) — `url.search` is not dot-segment normalized, and the extension allow-list was applied to pathname and query together; reachable when Vite serves in production mode.
-- [CVE-2026-75604: Next.js unauthenticated remote code execution on Windows-hosted servers](https://github.com/advisories/GHSA-p293-qw3h-jr36) — `CWE-22`, with no workaround. With `CVE-2026-114063` (SvelteKit `vite preview`, under `MFB-TOOLCHAIN`), the second path-handling defect in one review cycle that exists only on a Windows filesystem, so a test matrix limited to Linux and macOS exercises neither.
+- [CVE-2026-75604: Next.js unauthenticated remote code execution on Windows-hosted servers](https://github.com/advisories/GHSA-p293-qw3h-jr36) — `CWE-22`, with no workaround. With `CVE-2026-114063` (SvelteKit `vite preview`, under `MFS-TOOLCHAIN`), the second path-handling defect in one review cycle that exists only on a Windows filesystem, so a test matrix limited to Linux and macOS exercises neither.
 - [CVE-2026-126364: Astro’s `/_image` endpoint under `@astrojs/node` compared paths case-insensitively](https://github.com/advisories/GHSA-r3h5-4585-7x3w) — on a case-sensitive filesystem, a case-variant sibling of the output directory passed the containment check. The inverse of the Windows cases above: a check written for one filesystem’s semantics, deployed on another.
 
-## Server-to-client data (MFB-EXPOSE)
+## Server-to-client data (MFS-EXPOSE)
 
 - [CVE-2025-55183: React Server Components server-function source exposure](https://github.com/advisories/GHSA-w37m-7fhw-fmv9)
 - [CVE-2024-56159: Astro server source code exposed to the public when sourcemaps are enabled](https://github.com/advisories/GHSA-49w6-73cw-chjr)
@@ -148,7 +148,7 @@ Further instances of a framework-owned wire format failing as a parsing boundary
 - [CVE-2026-119346: Next.js Edge runtime routes echo cookies set through `NextResponse` in an internal `x-middleware-set-cookie` response header](https://github.com/advisories/GHSA-f3mh-rxg3-f5g2) — the duplicate is readable by script, so an `HttpOnly` session cookie loses that protection. A framework-internal header that leaves the server.
 - [CVE-2026-128075: Nuxt sends the message and data of unhandled server-rendering errors to the client](https://github.com/advisories/GHSA-96x6-fvhx-49hg) — the error is wrapped as though the application raised it deliberately, so a failed `$fetch` discloses its internal URL, query-string credentials, and upstream response body in `__NUXT_DATA__`, whatever a custom `error.vue` renders. Not fixed for Nuxt 3.
 
-## Framework output sinks (MFB-SINK)
+## Framework output sinks (MFS-SINK)
 
 - [CVE-2025-32388: SvelteKit XSS through tracked search parameters](https://github.com/advisories/GHSA-6q87-84jw-cjhp)
 - [CVE-2024-47885: Astro client-router DOM clobbering XSS](https://github.com/advisories/GHSA-m85w-3h95-hcf9)
@@ -177,7 +177,7 @@ Further instances of a framework-owned wire format failing as a parsing boundary
 - [CVE-2026-114061: SvelteKit prerender XSS through an unescaped `cache-control` value in a generated `<meta http-equiv>` tag](https://github.com/advisories/GHSA-27mw-82g8-phjj)
 - [CVE-2026-106101: Quasar `openURL()` DOM clobbering of the `SafariViewController` bridge, causing client-side denial of service](https://github.com/advisories/GHSA-89vp-x45c-52cq) — the same gadget class as `CVE-2024-47885`. [GHSA-6p98-c9vp-9m6w](https://github.com/quasarframework/quasar/security/advisories/GHSA-6p98-c9vp-9m6w) reports that the fix covered that one global only: `Capacitor`, `cordova`, and `StatusBar` could be clobbered the same way, and a cross-origin `<iframe>` named after any of them makes the first property read throw.
 
-## Shared request state (MFB-SHARED)
+## Shared request state (MFS-SHARED)
 
 - [GHSA-hgv7-v322-mmgr: SvelteKit `query.batch()` could merge concurrent requests from different users into a single request context](https://github.com/advisories/GHSA-hgv7-v322-mmgr) — cross-user disclosure through a data-loading primitive rather than through serialization of a view model.
 - [CVE-2026-59896: `hono/jsx` did not isolate context per request, disclosing one request’s data to another](https://github.com/advisories/GHSA-hvrm-45r6-mjfj) — cited for the substrate case described in the scope note above. Token validation is an authentication weakness this guide leaves to ASVS V9; see [Covered elsewhere](covered-elsewhere.md).
@@ -208,7 +208,7 @@ Further instances of a framework-owned wire format failing as a parsing boundary
 - Next.js Cache Components, four advisories in the November release: [CVE-2026-119349](https://github.com/advisories/GHSA-rhh4-g77r-r9qj) (distinct binary `use cache` arguments produce one key), [CVE-2026-119350](https://github.com/advisories/GHSA-vvgp-ww4w-46vf) (a path segment spelling a route param’s own encoded name is treated as a placeholder, and one unauthenticated request poisons a fallback shell shared by a family of routes — in one outcome with a `404` that persists across restarts), [CVE-2026-119351](https://github.com/advisories/GHSA-vc7v-qv4w-wrv8) (a variant of `CVE-2026-103004` that fix did not cover), and [CVE-2026-119790](https://github.com/advisories/GHSA-mfr8-8qww-v76h) (during a cold fill, a call through `unstable_cache()` joins an in-flight direct call and stores its result without root params). September’s release also carried four caching advisories.
 - [CVE-2025-32421: Next.js race condition to cache poisoning](https://github.com/advisories/GHSA-qpjv-v59x-3qc4)
 
-## Server-built destinations (MFB-DEST)
+## Server-built destinations (MFS-DEST)
 
 - [zhero: Astro framework and standards weaponization](https://zhero-web-sec.github.io/research-and-things/astro-framework-and-standards-weaponization) — the research behind `CVE-2025-64525`, showing standard forwarding headers combined with URL-parser behavior escalating from middleware bypass to SSRF and stored XSS.
 - [CVE-2024-34351: Next.js Server Actions SSRF](https://github.com/advisories/GHSA-fr5h-rqp8-mj6g)
@@ -232,7 +232,7 @@ Further instances of a framework-owned wire format failing as a parsing boundary
 - [GHSA-7m2v-44vx-v55w: React Router open redirect in loader and action responses](https://github.com/remix-run/react-router/security/advisories/GHSA-7m2v-44vx-v55w) — requires an untrusted redirect destination; affects Data and Framework modes back to `6.4.0`.
 - [zhero: Avoiding the paradox — a native full-read SSRF and one-shot DoS in SvelteKit](https://zhero-web-sec.github.io/research-and-things/avoiding-the-paradox-a-native-full-read-ssrf-and-oneshot-dos-in-sveltekit) — the research behind `CVE-2025-67647`.
 
-## Toolchain and lifecycle (MFB-TOOLCHAIN)
+## Toolchain and lifecycle (MFS-TOOLCHAIN)
 
 - [CVE-2025-24360: Nuxt development-server CORS exposure](https://github.com/advisories/GHSA-2452-6xj8-jh47)
 - [CVE-2026-128122: links crawled during prerendering can inject rules into the `_redirects` file `@sveltejs/adapter-cloudflare` generates](https://github.com/advisories/GHSA-5wg4-q3ww-283h) and [CVE-2026-128121: prerendered paths are interpreted as regular expressions in the Vercel route configuration `@sveltejs/adapter-vercel` and `@sveltejs/adapter-static` generate](https://github.com/advisories/GHSA-jf9x-2fg2-hx4w) — the injection target is the hosting platform’s routing configuration, written by the adapter at build time from content the crawler reached. The deployed routes are no longer the ones in the source tree.
