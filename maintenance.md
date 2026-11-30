@@ -24,13 +24,13 @@ This is the only check whose output is a definite action.
 
 ### kev
 
-Reports which cited CVE identifiers appear in the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), with the date added and whether ransomware use is known. A new entry is worth a sentence in the relevant risk page, as `MFR08` carries for `CVE-2025-55182`. Date any such claim, because catalog membership is a point-in-time fact.
+Reports which cited CVE identifiers appear in the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), with the date added and whether ransomware use is known. A new entry is worth a sentence in the relevant boundary page, as `MFB-TOOLCHAIN` carries for `CVE-2025-55182`. Date any such claim, because catalog membership is a point-in-time fact.
 
-Do not annotate the evidence lists wholesale with exploitation status. It changes independently of anything in this repository, and duplicating it across ten risk pages guarantees that some copies will be wrong.
+Do not annotate the evidence lists wholesale with exploitation status. It changes independently of anything in this repository, and duplicating it across ten boundary pages guarantees that some copies will be wrong.
 
 ### epss
 
-Reports [EPSS](https://www.first.org/epss/) scores, highest first. Scores move daily, so treat them as orientation when deciding which categories deserve deeper treatment — never as content to copy into a document. Recently published advisories are usually unscored.
+Reports [EPSS](https://www.first.org/epss/) scores, highest first. Scores move daily, so treat them as orientation when deciding which areas deserve deeper treatment — never as content to copy into a document. Recently published advisories are usually unscored.
 
 ### links
 
@@ -41,20 +41,32 @@ Reports the HTTP status of every external URL. Two results need judgement rather
 
 Verify a replacement URL before substituting it. A citation pointing at a temporarily unavailable canonical page is better than one pointing at a stable wrong page.
 
+## The build script
+
+`scripts/build-docs.py` checks the guide's structured data and regenerates the documents built from it: the [verification checklist](checklist.md), the [crosswalk](crosswalk.md), and the *Related guidance* section of each boundary page. It needs Python 3.11 or later and nothing else, and its sources are described in [`data/README.md`](data/README.md).
+
+```bash
+python3 scripts/build-docs.py           # validate and regenerate
+python3 scripts/build-docs.py --check   # validate; fail if generated text is stale
+python3 scripts/build-docs.py --json    # all areas, checklist items, and ledger entries
+```
+
+It fails when an advisory is linked in any document but missing from the [evidence ledger](data/evidence.toml), when a ledger entry is no longer linked anywhere, when one advisory is linked to two different URLs, when an area, crosswalk, or checklist identifier is malformed, and when a checklist item cites evidence the ledger assigns to a different area. The first of these is what keeps the evidence base exhaustive: no advisory can be cited without being classified.
+
 ## Cadence
 
 Monthly, or after any framework security release the project intends to cite:
 
-1. Run the script with `--links`.
+1. Run the script with `--links`, and `python3 scripts/build-docs.py --check`.
 2. Apply the identifier substitutions it reports.
-3. Review new advisories from the frameworks in scope against the existing categories. Most belong in [references](references.md); promote one into a risk page only when it demonstrates a root cause the page does not yet evidence. Where an advisory could fit more than one category, follow the interim rules under [open classification questions](roadmap.md#open-classification-questions), and record any new boundary question there.
-4. Note any new KEV entry in the relevant risk page, with its date.
+3. Review new advisories from the frameworks in scope. Cite each in the [references](references.md) section for its area, and add it to the [evidence ledger](data/evidence.toml) with a primary area, any secondary areas, and its framework family; `build-docs.py` fails until every cited advisory has an entry. Promote one into a boundary page only when it demonstrates a root cause the page does not yet evidence. An advisory that fits no area is recorded as `unclassified`, not forced into the nearest one; see [adding or changing an area](roadmap.md#adding-or-changing-an-area).
+4. Note any new KEV entry in the relevant boundary page, with its date.
 5. Update the review date in the [citing advisories](references.md#citing-advisories) section.
 
 Per release cycle, additionally:
 
-1. Re-read the risk pages for evidence that has become redundant. Advisory lists are representative, not exhaustive; an entry that no longer illustrates anything the page does not already establish should be moved to the references catalog.
-2. Confirm CWE mappings still match the evidence cited beneath them.
+1. Re-read the boundary pages for evidence that has become redundant. Advisory lists are representative, not exhaustive; an entry that no longer illustrates anything the page does not already establish should be moved to the references catalog.
+2. Confirm CWE mappings still match the evidence cited beneath them, and that each checklist item's ASVS and WSTG references still resolve in the versions it names. When a new ASVS release appears, re-map the checklist deliberately rather than renaming identifiers in place.
 3. Record what was reviewed and what changed, per the release criteria in the [roadmap](roadmap.md).
 
 ## Sources to watch
